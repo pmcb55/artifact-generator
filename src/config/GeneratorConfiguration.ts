@@ -1,4 +1,4 @@
-import yaml from "js-yaml";
+import { load as yamlLoad } from "js-yaml";
 import path from "path";
 import moment from "moment";
 import debug from "debug";
@@ -495,10 +495,11 @@ export class GeneratorConfiguration {
     let configuration: any = {};
     try {
       _debug(`\nProcessing configuration file [${configFile}]...`);
-      configuration = yaml.load(fs.readFileSync(configFile, "utf8"));
-      if (!configuration) {
+      const fileContents = fs.readFileSync(configFile, "utf8").trim();
+      if (fileContents.length === 0) {
         throw new Error(`Empty configuration file: [${configFile}]`);
       }
+      configuration = yamlLoad(fileContents, { filename: configFile });
 
       if (configuration.license) {
         configuration.license.path = this.normalizeRelativePath(
