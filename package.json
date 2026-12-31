@@ -78,7 +78,7 @@
   },
   "jest": {
     "modulePathIgnorePatterns": [
-      "<rootDir>/generated/",
+      "<rootDir>/Generated/",
       "<rootDir>/test/Generated/"
     ],
     "collectCoverage": true,
