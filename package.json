@@ -44,7 +44,7 @@
     "chokidar": "^5.0.0",
     "debug": "^4.4.3",
     "del": "^8.0.1",
-    "glob": "^13.0.6",
+    "glob": "^15.0.14",
     "handlebars": "^4.7.9",
     "js-yaml": "^4.1.1",
     "mock-local-storage": "^1.1.24",
