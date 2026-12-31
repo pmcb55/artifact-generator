@@ -55,6 +55,7 @@ export const SKOS = {
   Concept: rdf.namedNode(`${SKOS_NAMESPACE}Concept`),
   prefLabel: rdf.namedNode(`${SKOS_NAMESPACE}prefLabel`),
   definition: rdf.namedNode(`${SKOS_NAMESPACE}definition`),
+  isDefinedBy: rdf.namedNode(`${SKOS_NAMESPACE}isDefinedBy`),
 };
 
 const SKOSXL_NAMESPACE = "http://www.w3.org/2008/05/skos-xl#";

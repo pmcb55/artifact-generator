@@ -5,7 +5,7 @@ import { INRUPT_BEST_PRACTICE_NAMESPACE } from "../CommonTerms.js";
 
 type IsDefinedByEntry = { isDefinedBy: string };
 
-interface ComplianceReportState {
+export interface ComplianceReportState {
   totalTermCount: number;
   termsWithIsDefinedBy: unknown[];
   bpReport_0?: string;
