@@ -65,94 +65,11 @@ const ConfigCommonRdfNoExtensions = {
   reportBestPracticeCompliance: true,
 };
 
-const ConfigInruptAll = {
-  _: "generate",
-  force: true,
-  clearOutputDirectory: true,
-  outputDirectory: "./test/Generated/GENERATE_SOURCE/SINGLE/Inrupt/All",
-  vocabListFile: "../solid-common-vocab-rdf/inrupt-rdf/**/*.yml",
-  npmRegistry: NPM_REGISTRY,
-  runNpmInstall: RUN_NPM_INSTALL,
-  supportBundling: SUPPORT_BUNDLING,
-  publish: PUBLISH_TO_REPO_LIST,
-  localCopyAsTurtleDirectory: LOCAL_COPY_OF_VOCAB_DIRECTORY,
-  reportBestPracticeCompliance: true,
-};
-
-const ConfigInruptCore = {
-  _: "generate",
-  force: true,
-  clearOutputDirectory: true,
-  outputDirectory: "./test/Generated/GENERATE_SOURCE/SINGLE/Inrupt/Core",
-  vocabListFile:
-    "../solid-common-vocab-rdf/inrupt-rdf/Core/vocab-inrupt-core.yml",
-  npmRegistry: NPM_REGISTRY,
-  runNpmInstall: RUN_NPM_INSTALL,
-  supportBundling: SUPPORT_BUNDLING,
-  // publish: PUBLISH_TO_REPO_LIST,
-  localCopyAsTurtleDirectory: LOCAL_COPY_OF_VOCAB_DIRECTORY,
-  reportBestPracticeCompliance: true,
-};
-
-const ConfigInruptUi = {
-  _: "generate",
-  force: true,
-  clearOutputDirectory: true,
-  outputDirectory: "./test/Generated/GENERATE_SOURCE/SINGLE/Inrupt/Ui",
-  vocabListFile: "../solid-common-vocab-rdf/inrupt-rdf/Ui/vocab-inrupt-ui.yml",
-  npmRegistry: NPM_REGISTRY,
-  runNpmInstall: RUN_NPM_INSTALL,
-  supportBundling: SUPPORT_BUNDLING,
-  publish: PUBLISH_TO_REPO_LIST,
-  localCopyAsTurtleDirectory: LOCAL_COPY_OF_VOCAB_DIRECTORY,
-  reportBestPracticeCompliance: true,
-};
-
-const ConfigInruptService = {
-  _: "generate",
-  force: true,
-  clearOutputDirectory: true,
-  outputDirectory: "./test/Generated/GENERATE_SOURCE/SINGLE/Inrupt/Service",
-  vocabListFile:
-    "../solid-common-vocab-rdf/inrupt-rdf/Service/vocab-inrupt-service.yml",
-  npmRegistry: NPM_REGISTRY,
-  runNpmInstall: RUN_NPM_INSTALL,
-  supportBundling: SUPPORT_BUNDLING,
-  publish: PUBLISH_TO_REPO_LIST,
-  localCopyAsTurtleDirectory: LOCAL_COPY_OF_VOCAB_DIRECTORY,
-  reportBestPracticeCompliance: true,
-};
-
-const ConfigSolid = {
-  _: "generate",
-  force: true,
-  clearOutputDirectory: true,
-  outputDirectory: "./test/Generated/GENERATE_SOURCE/SINGLE/Solid/Common",
-  vocabListFile: "../solid-common-vocab-rdf/solid-rdf/vocab-solid.yml",
-  npmRegistry: NPM_REGISTRY,
-  runNpmInstall: RUN_NPM_INSTALL,
-  supportBundling: SUPPORT_BUNDLING,
-  publish: PUBLISH_TO_REPO_LIST,
-  localCopyAsTurtleDirectory: LOCAL_COPY_OF_VOCAB_DIRECTORY,
-  reportBestPracticeCompliance: true,
-};
-
 describe("Suite for generating common vocabularies (marked as [skip] to prevent non-manual execution)", () => {
   // it("Generate ALL vocabs", async () => {
   it.skip("Generate ALL vocabs", async () => {
     await generateVocabArtifact(ConfigAll);
   }, 6000000);
-
-  // it("Generate ALL specific vocabs", async () => {
-  it.skip("Generate ALL specific vocabs", async () => {
-    await generateVocabArtifact(ConfigCommonRdf);
-
-    await generateVocabArtifact(ConfigSolid);
-
-    await generateVocabArtifact(ConfigInruptCore);
-    await generateVocabArtifact(ConfigInruptUi);
-    await generateVocabArtifact(ConfigInruptService);
-  }, 1200000);
 
   // it("Common RDF vocabs", async () => {
   it.skip("Common RDF vocabs", async () => {
@@ -163,24 +80,6 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
   it.skip("Common RDF vocabs (with no Inrupt extensions)", async () => {
     await generateVocabArtifact(ConfigCommonRdfNoExtensions);
   }, 600000);
-
-  // it("Solid vocabs", async () => {
-  it.skip("Solid vocabs", async () => {
-    await generateVocabArtifact(ConfigSolid);
-  }, 1200000);
-
-  // it("Inrupt All vocabs", async () => {
-  it.skip("Inrupt All vocabs", async () => {
-    await generateVocabArtifact(ConfigInruptAll);
-  }, 1200000);
-
-  // it("Inrupt specific vocabs", async () => {
-  it.skip("Inrupt specific vocabs", async () => {
-    await generateVocabArtifact(ConfigInruptCore);
-    // await generateVocabArtifact(ConfigInruptUi);
-    // await generateVocabArtifact(ConfigInruptService);
-    // await generateVocabArtifact(ConfigInruptGlossary);
-  }, 1200000);
 
   // it("tests a single vocab config file", async () => {
   it.skip("tests a single vocab config file", async () => {
@@ -212,9 +111,9 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
   // it("tests a single custom vocab", async () => {
   it.skip("tests a single custom vocab", async () => {
     await generateVocabArtifact({
-      inputResources: ["https://w3c.github.io/dx-connegp/connegp/altr.ttl"],
-      nameAndPrefixOverride: "altr",
-      ignoreNonVocabTerms: true,
+      // inputResources: ["https://w3c.github.io/dx-connegp/connegp/altr.ttl"],
+      // nameAndPrefixOverride: "altr",
+      // ignoreNonVocabTerms: true,
 
       // inputResources: ["http://www.w3.org/2006/03/test-description#"],
       // nameAndPrefixOverride: "td",
@@ -477,11 +376,15 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
       // descriptionFallback:
       //   "Needs a description - see Common RDF YAML for why...",
 
-      // inputResources: [
-      //   "https://schema.org/version/latest/schemaorg-current-https.ttl",
-      // ],
-      // // termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
-      // descriptionFallback: "Needs a description...",
+      inputResources: [
+        "https://schema.org/version/latest/schemaorg-current-https.ttl",
+      ],
+      // termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+      descriptionFallback: "Needs a description...",
+      nameAndPrefixOverride: "schema",
+      namespaceIriOverride: "https://schema.org/",
+      vocabularyIriOverride: "https://schema.org/",
+      ignoreNonVocabTerms: true,
 
       //
       // inputResources: [
