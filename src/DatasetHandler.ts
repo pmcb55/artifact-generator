@@ -1424,7 +1424,13 @@ export class DatasetHandler {
     }
 
     const allPredicateQuads = [
-      ...this.fullDataset.match(rdf.namedNode(vocabularyIri), predicate, null),
+      ...this.fullDataset.match(
+        vocabularyIri.startsWith("_:")
+          ? rdf.blankNode(vocabularyIri.slice(2))
+          : rdf.namedNode(vocabularyIri),
+        predicate,
+        null,
+      ),
     ];
 
     if (allPredicateQuads.length === 0) {
@@ -1468,7 +1474,9 @@ export class DatasetHandler {
       );
     }
 
-    return predicateQuad.object.value;
+    return predicateQuad.object.termType === "BlankNode"
+      ? `_:${predicateQuad.object.value}`
+      : predicateQuad.object.value;
   }
 
   /**
