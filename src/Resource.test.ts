@@ -13,6 +13,8 @@ jest.mock("@rdfjs/fetch-lite", () => ({
   default: jest.fn(),
 }));
 
+const mockedAxios = jest.mocked(axios) as unknown as jest.Mock;
+
 import { RDF, RDFS, SKOS, OWL } from "./CommonTerms.js";
 import { Resource, DEFAULT_MODIFICATION_DATE } from "./Resource.js";
 import { datasetFrom } from "./Util.js";
@@ -39,7 +41,7 @@ const NAMESPACE_IRI = rdf.namedNode(NAMESPACE);
 
 describe("Resources last modification", () => {
   it("should get the resource last modification for online resources", async () => {
-    axios.mockImplementation(
+    mockedAxios.mockImplementation(
       jest
         .fn()
         .mockReturnValue(Promise.resolve(VALID_LAST_MODIF_HTTP_RESOURCE)),
@@ -52,7 +54,7 @@ describe("Resources last modification", () => {
   });
 
   it("should return default time for unreachable online resources", async () => {
-    axios.mockImplementation(
+    mockedAxios.mockImplementation(
       jest
         .fn()
         .mockReturnValue(Promise.resolve(INVALID_LAST_MODIF_HTTP_RESOURCE)),

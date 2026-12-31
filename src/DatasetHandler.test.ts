@@ -918,7 +918,7 @@ describe("Dataset Handler", () => {
 
       const result = await handler.buildTemplateInput();
       expect(result.classes.length).toEqual(1);
-      expect(result.classes[0].value).toEqual(NAMESPACE_TEST_TERM.name);
+      expect(result.classes[0].name).toEqual("testTerm");
     });
 
     it("should handle sub-properties", async () => {
@@ -940,7 +940,7 @@ describe("Dataset Handler", () => {
 
       const result = await handler.buildTemplateInput();
       expect(result.properties.length).toEqual(1);
-      expect(result.properties[0].value).toEqual(NAMESPACE_TEST_TERM.name);
+      expect(result.properties[0].name).toEqual("testTerm");
     });
   });
 

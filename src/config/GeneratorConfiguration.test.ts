@@ -192,13 +192,10 @@ describe("Generator configuration", () => {
       fs.mkdirSync(configDirectory, { recursive: true });
       fs.writeFileSync(configPath, VERSION_MATCHING_YAML);
 
-      const generatorConfiguration = new GeneratorConfiguration(
-        {
-          _: ["generate"],
-          vocabListFile: configPath,
-        },
-        undefined,
-      );
+      const generatorConfiguration = new GeneratorConfiguration({
+        _: ["generate"],
+        vocabListFile: configPath,
+      });
 
       expect(
         generatorConfiguration.configuration.artifactGeneratorVersion,
@@ -280,26 +277,34 @@ describe("Generator configuration", () => {
         "missing-programming-language-template.yml",
       );
 
-      expect(
-        () =>
-          new GeneratorConfiguration({
-            _: ["generate"],
-            vocabListFile: programmingLanguage,
-          }),
-      ).toThrow("but neither was provided", programmingLanguage);
+      let caughtError: Error | undefined;
+      try {
+        new GeneratorConfiguration({
+          _: ["generate"],
+          vocabListFile: programmingLanguage,
+        });
+      } catch (e) {
+        caughtError = e as Error;
+      }
+      expect(caughtError?.message).toContain("but neither was provided");
+      expect(caughtError?.message).toContain(programmingLanguage);
     });
 
     it("should fail if missing packaging template", async () => {
       const configPath = "./test/resources/normalization/";
 
       const packaging = path.join(configPath, "missing-packaging-template.yml");
-      expect(
-        () =>
-          new GeneratorConfiguration({
-            _: ["generate"],
-            vocabListFile: packaging,
-          }),
-      ).toThrow("but neither was provided", packaging);
+      let caughtError: Error | undefined;
+      try {
+        new GeneratorConfiguration({
+          _: ["generate"],
+          vocabListFile: packaging,
+        });
+      } catch (e) {
+        caughtError = e as Error;
+      }
+      expect(caughtError?.message).toContain("but neither was provided");
+      expect(caughtError?.message).toContain(packaging);
     });
 
     it("should fail if missing versioning template", async () => {
@@ -309,13 +314,17 @@ describe("Generator configuration", () => {
         configPath,
         "missing-versioning-template.yml",
       );
-      expect(
-        () =>
-          new GeneratorConfiguration({
-            _: ["generate"],
-            vocabListFile: versioning,
-          }),
-      ).toThrow("but neither was provided", versioning);
+      let caughtError: Error | undefined;
+      try {
+        new GeneratorConfiguration({
+          _: ["generate"],
+          vocabListFile: versioning,
+        });
+      } catch (e) {
+        caughtError = e as Error;
+      }
+      expect(caughtError?.message).toContain("but neither was provided");
+      expect(caughtError?.message).toContain(versioning);
     });
   });
 

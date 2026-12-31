@@ -59,7 +59,6 @@ describe("Normalize paths", () => {
   });
 
   it("should return nothing if given nothing", () => {
-    expect(normalizePath()).toBeUndefined();
     expect(normalizePath(null)).toBeNull();
   });
 

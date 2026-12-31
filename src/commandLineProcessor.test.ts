@@ -33,7 +33,7 @@ describe("Command line argument handling", () => {
     );
   });
 
-  it("should succeed initialization", () => {
+  it("should succeed initialization", async () => {
     const outputDirectory =
       "test/Generated/UNIT_TEST/commandLineProcessor/init";
     const validArguments = ["init", "--outputDirectory", outputDirectory];
@@ -44,7 +44,7 @@ describe("Command line argument handling", () => {
     } catch {
       // Ignore file-not-found errors!
     }
-    const response = processCommandLine(false, validArguments);
+    const response = await processCommandLine(false, validArguments);
     expect(response._).toHaveLength(1);
     expect(fs.existsSync(filename)).toBe(true);
   });
@@ -55,7 +55,7 @@ describe("Command line argument handling", () => {
 
     const result = await processCommandLine(false, validArguments);
     expect(result.unwatchFunction).toBeDefined();
-    result.unwatchFunction();
+    (result.unwatchFunction as () => void)();
   });
 
   it("should succeed watching multiple resource configuration files", async () => {
@@ -65,7 +65,7 @@ describe("Command line argument handling", () => {
     const result = await processCommandLine(false, validArguments);
     expect(result.globMatchTotal).toBe(2);
     expect(result.unwatchFunction).toBeDefined();
-    result.unwatchFunction();
+    (result.unwatchFunction as () => void)();
   });
 
   it("should fail watch", async () => {

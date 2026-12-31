@@ -25,6 +25,7 @@ import {
 import { Resource } from "./Resource.js";
 import { FileGenerator } from "./generator/FileGenerator.js";
 import { BestPracticeReportGenerator } from "./generator/BestPracticeReportGenerator.js";
+import type { ComplianceReportState } from "./generator/BestPracticeReportGenerator.js";
 import { describeInput, describeTemplateVocab } from "./Util.js";
 
 interface LiteralEntry {
@@ -32,6 +33,20 @@ interface LiteralEntry {
   valueEscapedForJavaScript: string;
   valueEscapedForJava: string;
   language: string;
+}
+
+export interface TermDetails {
+  name: string;
+  nameEscapedForLanguage: string;
+  nameEscapedForJava: string;
+  comment: string | undefined;
+  labels: LiteralEntry[];
+  comments: LiteralEntry[];
+  definitions: LiteralEntry[];
+  seeAlsos: Set<Record<string, string>> | undefined;
+  isDefinedBys: Set<Record<string, string>> | undefined;
+  termDescription: string | undefined;
+  rdfTypes: Set<Record<string, string>> | undefined;
 }
 
 export interface TemplateInput {
@@ -48,11 +63,11 @@ export interface TemplateInput {
   artifactGeneratorVersion?: unknown;
   sourceRdfResources?: string;
   sourceTemplateVocab?: unknown;
-  classes: unknown[];
-  properties: unknown[];
-  literals: unknown[];
-  constantIris: unknown[];
-  constantStrings: unknown[];
+  classes: TermDetails[];
+  properties: TermDetails[];
+  literals: TermDetails[];
+  constantIris: TermDetails[];
+  constantStrings: TermDetails[];
   inputResources?: unknown;
   vocabListFile?: unknown;
   vocabListFileIgnore?: unknown;
@@ -79,7 +94,7 @@ export interface TemplateInput {
   noPrompt?: unknown;
   supportBundling?: unknown;
   localCopyAsTurtleDirectory?: string;
-  complianceReport?: unknown;
+  complianceReport?: ComplianceReportState;
   [key: string]: unknown;
 }
 
@@ -187,7 +202,7 @@ export class DatasetHandler {
    * @param namespace
    * @returns {{comments: [], isDefinedBy, seeAlsos: Set<any>, nameEscapedForJava: string, nameEscapedForLanguage: *, name: string, comment: string, definitions: [], labels: []}|null}
    */
-  handleTerm(quad: Quad, namespace: string, rdfType: Term) {
+  handleTerm(quad: Quad, namespace: string, rdfType: Term): TermDetails | null {
     const labels: LiteralEntry[] = [];
 
     const fullName = quad.subject.value;
@@ -515,7 +530,7 @@ export class DatasetHandler {
 
   static describeNamespaceInUse(
     namespace: string,
-    namespaceIriOverride: string,
+    namespaceIriOverride?: string,
   ) {
     const override = namespaceIriOverride
       ? `, but we're using namespace OVERRIDE [${namespaceIriOverride}])`
@@ -1299,9 +1314,9 @@ export class DatasetHandler {
    * @returns {*}
    */
   lookupNamespaceDetails(
-    vocabularyIri: string | undefined,
-    namespaceIriOverride: string,
-    namespacePrefixOverride: string,
+    vocabularyIri: string,
+    namespaceIriOverride?: string,
+    namespacePrefixOverride?: string,
   ) {
     const result: {
       vannNamespaceIri?: string;
