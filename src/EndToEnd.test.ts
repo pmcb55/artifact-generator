@@ -34,10 +34,9 @@ describe("End-to-end tests", () => {
         }),
       );
 
-      await expect(artifactGenerator.generate()).rejects.toThrow(
-        "Failed to generate",
-        errorFilename,
-      );
+      const error = await artifactGenerator.generate().catch((e: Error) => e);
+      expect(error.message).toContain("Failed to generate");
+      expect(error.message).toContain(errorFilename);
     });
 
     it("should fail if ontology file invalid", async () => {
@@ -54,11 +53,10 @@ describe("End-to-end tests", () => {
         }),
       );
 
-      await expect(artifactGenerator.generate()).rejects.toThrow(
-        "Failed",
-        "line 4",
-        errorFilename,
-      );
+      const error = await artifactGenerator.generate().catch((e: Error) => e);
+      expect(error.message).toContain("Failed");
+      expect(error.message).toContain("line 4");
+      expect(error.message).toContain(errorFilename);
     });
 
     it("should fail if ontology file has term from different namespace", async () => {
@@ -76,12 +74,15 @@ describe("End-to-end tests", () => {
         }),
       );
 
-      await expect(artifactGenerator.generate()).rejects.toThrow(
-        "sampleTerm",
+      const error = await artifactGenerator.generate().catch((e: Error) => e);
+      expect(error.message).toContain("sampleTerm");
+      expect(error.message).toContain(
         "https://inrupt.net/vocab/different-IRI#",
-        "https://inrupt.net/vocab/not-matching-preferred-namespace-IRI#",
-        errorFilename,
       );
+      expect(error.message).toContain(
+        "https://inrupt.net/vocab/not-matching-preferred-namespace-IRI#",
+      );
+      expect(error.message).toContain(errorFilename);
     });
 
     it("should create from an ontology file", async () => {
