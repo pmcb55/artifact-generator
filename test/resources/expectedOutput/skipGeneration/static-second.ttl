@@ -4,12 +4,12 @@ prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix dcterms: <http://purl.org/dc/terms/>
 prefix vann: <http://purl.org/vocab/vann/>
 
-prefix inrupt_gen: <https://w3id.org/lit/vocab/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 prefix test_vocab_2: <https://inrupt.com/vocab/static-test-2/>
 
 
 test_vocab_2:
-	a owl:Ontology, inrupt_gen:Ontology ;
+	a owl:Ontology, lit_gen:Ontology ;
 	owl:versionInfo "1" ;
 	dcterms:creator "PatMcB" ;
 	dcterms:date "2019/01/01" ;

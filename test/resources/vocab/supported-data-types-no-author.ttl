@@ -6,10 +6,10 @@ prefix skos: <http://www.w3.org/2004/02/skos/core#>
 prefix vann: <http://purl.org/vocab/vann/>
 prefix dcterms: <http://purl.org/dc/terms/>
 
-prefix inrupt_gen: <https://w3id.org/lit/vocab/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 prefix test: <https://ex.com/vocab/test/>
 
-test: a owl:Ontology, inrupt_gen:Ontology ;
+test: a owl:Ontology, lit_gen:Ontology ;
     owl:versionInfo "1" ;
     dcterms:date "2019/06/18" ;
     dcterms:title "Code Generator vocabulary" ;

@@ -4,7 +4,7 @@ prefix xsd: <http://www.w3.org/2001/XMLSchema#>
 prefix dcterms: <http://purl.org/dc/terms/>
 prefix owl: <http://www.w3.org/2002/07/owl#>
 
-test_vocab: a owl:Ontology, inrupt_gen:Ontology ;
+test_vocab: a owl:Ontology, lit_gen:Ontology ;
 	owl:versionInfo "1" ;
 	dcterms:creator "PatMcB" ;
 	dcterms:date "2019/01/01" ;

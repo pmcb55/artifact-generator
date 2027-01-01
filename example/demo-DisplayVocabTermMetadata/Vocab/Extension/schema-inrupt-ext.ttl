@@ -11,7 +11,7 @@ prefix dalicc: <http://dalicc.net/licenselibrary/>
 
 prefix schema: <https://schema.org/>
 
-prefix inrupt_gen: <https://w3id.org/lit/vocab/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
 
 #
@@ -22,7 +22,7 @@ prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
 # So we very deliberately re-use the underlying vocab's namespace, but use our
 # own prefix to try and differentiate.
 #
-schema_inrupt_ext: a owl:Ontology, inrupt_gen:OntologyExtension ;
+schema_inrupt_ext: a owl:Ontology, lit_gen:OntologyExtension ;
     owl:versionInfo "0.0.1" ;
     owl:versionIRI <https://inrupt.com/vocab/extension/schema/0.0.1> ;
     dcterms:creator <https://pmcb.me> ;
