@@ -91,7 +91,6 @@ export interface TemplateInput {
   runMavenInstall?: unknown;
   runNpmPublish?: unknown;
   runWidoco?: unknown;
-  noPrompt?: unknown;
   supportBundling?: unknown;
   localCopyAsTurtleDirectory?: string;
   complianceReport?: ComplianceReportState;
@@ -829,15 +828,17 @@ export class DatasetHandler {
       namespaceIri: "",
     };
 
-    result.rollupVersion = this.vocabData.rollupVersion;
-    result.rollupBabelPluginVersion = this.vocabData.rollupBabelPluginVersion;
+    result.rollupVersion = this.vocabData.rollupVersion ?? "^5.2.1";
+    result.rollupBabelPluginVersion =
+      this.vocabData.rollupBabelPluginVersion ?? "^7.2.1";
     result.rollupCommonjsPluginVersion =
-      this.vocabData.rollupCommonjsPluginVersion;
-    result.rollupNodeResolveVersion = this.vocabData.rollupNodeResolveVersion;
+      this.vocabData.rollupCommonjsPluginVersion ?? "^29.1.2";
+    result.rollupNodeResolveVersion =
+      this.vocabData.rollupNodeResolveVersion ?? "^16.1.0";
 
     result.webpackVersion = this.vocabData.webpackVersion;
     result.webpackCliVersion = this.vocabData.webpackCliVersion;
-    result.babelCoreVersion = this.vocabData.babelCoreVersion;
+    result.babelCoreVersion = this.vocabData.babelCoreVersion ?? "^7.29.21";
     result.babelLoaderVersion = this.vocabData.babelLoaderVersion;
 
     result.generatedTimestamp = this.vocabData.generatedTimestamp;
@@ -937,8 +938,6 @@ export class DatasetHandler {
     result.runMavenInstall = this.vocabData.runMavenInstall;
     result.runNpmPublish = this.vocabData.runNpmPublish;
     result.runWidoco = this.vocabData.runWidoco;
-    result.noPrompt = this.vocabData.noPrompt;
-    result.supportBundling = this.vocabData.supportBundling;
     result.supportBundling = this.vocabData.supportBundling;
 
     if (this.vocabData.localCopyAsTurtleDirectory) {

@@ -23,9 +23,9 @@ pet_rock: a owl:Ontology, inrupt_gen:Ontology ;
     dcterms:description "Vocabulary for Pet Rock collectors, including terms for describing the characteristics of Pet Rocks..."@en ;
     dcterms:description "Vocabulario para coleccionistas de Pet Rocks, incluidos términos para describir las características de Pet Rocks..."@es ;
     dcterms:license dalicc:MIT ;
-    sh:declare pet_rock:_PrefixDeclaration .
+    sh:declare pet_rock:_PrefixDeclaration_pet_rock .
 
-pet_rock:_PrefixDeclaration a sh:PrefixDeclaration ;
+pet_rock:_PrefixDeclaration_pet_rock a sh:PrefixDeclaration ;
     sh:prefix "pet_rock" ;
     sh:namespace "https://namespace.inrupt.com/vocab/demo/PetRock/"^^xsd:anyURI .
 

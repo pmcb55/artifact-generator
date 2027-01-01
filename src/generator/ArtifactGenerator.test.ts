@@ -86,6 +86,9 @@ describe("Artifact Generator unit tests", () => {
 
       await artifactGenerator.generate();
       verifyVocabList(outputDirectory);
+      expect(artifactGenerator.artifactData.bundleName).toEqual(
+        "generated_vocab_common_TEST",
+      );
     });
 
     it("should generate associated files from version control", async () => {
@@ -199,6 +202,8 @@ describe("Artifact Generator unit tests", () => {
         .readFileSync(`${outputDirectoryJavaScript}/package.json`)
         .toString();
       expect(packageOutput.indexOf('"devDependencies":')).toBeGreaterThan(-1);
+      expect(artifactGenerator.artifactData.singleVocabBundle).toBe(true);
+      expect(artifactGenerator.artifactData.bundleName).toBeDefined();
     });
 
     it("should not generate artifacts if the target directory is up-to-date", async () => {
@@ -287,8 +292,10 @@ describe("Artifact Generator unit tests", () => {
       expect(fs.existsSync(generatedFile)).toBe(true);
       const initialGenerationTime = fs.statSync(generatedFile).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait long enough for the system clock to advance beyond the initial
+      // generation time before touching the input, so the regenerated file
+      // genuinely has a later mtime.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify our input file.
       Resource.touchFile(testFile);
 
@@ -376,8 +383,8 @@ describe("Artifact Generator unit tests", () => {
       const initialGenerationTimeVocab =
         fs.statSync(generatedFileVocab).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify our extension file.
       Resource.touchFile(testFileExtension);
 
@@ -463,8 +470,8 @@ describe("Artifact Generator unit tests", () => {
       const initialGenerationTimeSecond =
         fs.statSync(generatedFileSecond).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify just one of our input files.
       Resource.touchFile(testInputSecond);
 
@@ -479,8 +486,8 @@ describe("Artifact Generator unit tests", () => {
         initialGenerationTimeFirst,
       );
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify the other input file.
       Resource.touchFile(testInputFirst);
 
@@ -571,8 +578,8 @@ describe("Artifact Generator unit tests", () => {
       const initialGenerationTimeSecond =
         fs.statSync(generatedFileSecond).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify just our configuration file.
       Resource.touchFile(testConfigFile);
 

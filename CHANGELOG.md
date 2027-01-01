@@ -4,9 +4,23 @@ This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html
 
 ## Unreleased
 
+- Allow SHACL Prefix Declarations to be Blank Nodes, and test for missing
+  prefix or namespace values.
 - No longer filters OWL:Ontology Subject when building 'subjectsOnly()'. Need
   to re-examine why this was ever needed (see comment in code).
 - Added SKOS:prefLabel to the collection of terms applicable for labels.
+- Fix `--supportBundling=true` on the command line (without a YAML config file).
+- Fix generated `rollup.config.js` to remove the `import pkg from
+  "../package.json"` statement that broke on Node.js 22+ (which requires a
+  `with { type: "json" }` import attribute for JSON files). The output path is
+  now hardcoded as `./dist/index.js`, matching the value that was previously
+  read from `pkg.main`.
+- Add `"type": "module"` to the generated `package.json` when
+  `supportBundling` is true, fixing a Node.js warning about typeless packages
+  when running rollup.
+- Improve README readability: fix typos, normalise code-fence languages to
+  `bash`, correct JSON fence, restructure headings, simplify prose.
+- Added Handlebars templates for LIT VocabTerms in TypeScript.
 
 ### Deprecation notice
 

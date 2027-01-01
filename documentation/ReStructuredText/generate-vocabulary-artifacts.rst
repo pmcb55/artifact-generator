@@ -127,7 +127,7 @@ JavaScript artifact ``PET_ROCK.js``.
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl --noprompt
+   npx @inrupt/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl
 
 That is, the generate operation specifies the following options:
 
@@ -138,11 +138,6 @@ That is, the generate operation specifies the following options:
 
      - Set to the PetRock vocabulary's URI
        ``https://team.inrupt.net/public/vocab/PetRock.ttl``.
-
-   * - ``--noprompt``
-
-     - Optional. Specified to suppress interactive prompts during the
-       generation process.
 
 You can run ``npx @inrupt/artifact-generator generate --help`` for more
 details on the options.
@@ -204,7 +199,7 @@ To generate an artifact using the two resources, pass the file paths to
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --inputResources ./Event.ttl ./Organization.ttl --noprompt
+   npx @inrupt/artifact-generator generate --inputResources ./Event.ttl ./Organization.ttl
 
 Create a Front-End JavaScript Artifact
 --------------------------------------
@@ -215,7 +210,7 @@ deactivate the bundling by setting ``--supportBundling`` to false:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl --noprompt --supportBundling=false
+   npx @inrupt/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl --supportBundling=false
 
 Rollup is the default option from the CLI. You can specify other
 bundlers (e.g., Parcel, Webpack, etc.) in the :ref:`YAML configuration
@@ -258,7 +253,7 @@ the ``--vocabListFile`` option:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --vocabListFile ./example/mypetrock.yml --noprompt
+   npx @inrupt/artifact-generator generate --vocabListFile ./example/mypetrock.yml
 
 
 YAML Configuration Options

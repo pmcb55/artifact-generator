@@ -17,8 +17,6 @@ export class VocabWatcher {
     this.countFailedGeneration = 0;
 
     this.generator = generator;
-    // The watcher overrides the configuration to be no prompt by default
-    this.generator.configuration.configuration.noPrompt = true;
 
     this.configFile = this.generator.configuration.configuration.vocabListFile;
     _debug(`Watching local resources from [${this.configFile}]:`);

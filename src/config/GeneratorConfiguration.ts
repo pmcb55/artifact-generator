@@ -618,6 +618,11 @@ export class GeneratorConfiguration {
     ];
 
     if (cliConfig.artifactToGenerate[0].supportBundling) {
+      cliConfig.babelCoreVersion = "^7.29.21";
+      cliConfig.rollupVersion = "^5.2.1";
+      cliConfig.rollupBabelPluginVersion = "^7.2.1";
+      cliConfig.rollupCommonjsPluginVersion = "^29.1.2";
+      cliConfig.rollupNodeResolveVersion = "^16.1.0";
       cliConfig.artifactToGenerate[0].packaging.push(ROLLUP_DEFAULT);
     } else {
       cliConfig.artifactToGenerate[0].packaging[0].packagingTemplates.push(

@@ -13,7 +13,7 @@ JavaScript, generated from a demo [Pet Rock](../vocab/PetRock.ttl) vocabulary.
 - Run `npm ci` in this demo folder.
 - Run:
   ```
-  npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --noPrompt --force
+  npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --force
   ```
 - Run `node index.js` and ...
 - ...you should see a set of self-explanatory questions and answers output to
@@ -27,7 +27,6 @@ will generate JavaScript using defaults.
 - We start with a local RDF vocabulary: [PetRock.ttl](../vocab/PetRock.ttl).
 - Generate JavaScript artifact from this vocabulary: 
   - Using the command-line options: 
-    - `--noPrompt` no interactive prompting (we're happy with defaults).
     - `--clearOutputDirectory`, or '-c' to clear out the target output directory
       (in case we ran the Quick Setup steps above). Generally we very rarely
       need to use this option, but here it's just to ensure we start these
@@ -38,7 +37,7 @@ will generate JavaScript using defaults.
       (added to the file's comment header)
     
 ```
-npx @inrupt/artifact-generator generate --inputResources ./vocab/PetRock.ttl --noPrompt --force --clearOutputDirectory
+npx @inrupt/artifact-generator generate --inputResources ./vocab/PetRock.ttl --force --clearOutputDirectory
 ```
 
 - See the generated code in `./Generated`.
@@ -67,7 +66,7 @@ see the [Quick Start](../../README.md#quick-start) section of the main README.
     multiple other languages (e.g., French, Spanish, German, etc.).
 
 ```
-npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --noPrompt --force
+npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --force
 ```
 
 - See the newly generated Java folder, and extra source-code files for the new
@@ -81,7 +80,7 @@ npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bun
   command to trigger real-time regeneration of local vocab source-code files:
 
 ```
-npx @inrupt/artifact-generator watch --vocabListFile ./Vocab/sample-vocab-bundle.yml --noPrompt --force
+npx @inrupt/artifact-generator watch --vocabListFile ./Vocab/sample-vocab-bundle.yml --force
 ```
 
 - Change something, e.g., add how very expensive Pet Rocks have become!
@@ -97,7 +96,7 @@ line option to ask the Artifact Generator to automatically generate HTML
 documentation for each of the vocabularies we specified:
 
 ```
-npx @inrupt/artifact-generator generate --inputResources ./vocab/PetRock.ttl --noPrompt --runWidoco --force
+npx @inrupt/artifact-generator generate --inputResources ./vocab/PetRock.ttl --runWidoco --force
 ```
 
 Browse to 

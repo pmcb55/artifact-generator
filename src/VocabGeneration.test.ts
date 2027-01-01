@@ -431,7 +431,7 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
 });
 
 async function generateVocabArtifact(argv) {
-  const app = new App({ ...argv, noPrompt: true });
+  const app = new App({ ...argv });
   const result = await app.run();
 
   const directoryForJavaScriptArtifact = result.artifactToGenerate.filter(

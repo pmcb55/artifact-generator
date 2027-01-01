@@ -3,9 +3,13 @@
 
 {{/if}}
 {{#if supportBundling}}
+{{#if singleVocabBundle}}
+export { default } from "./GeneratedVocab/{{vocabNameUpperCase}}";
+{{else}}
 {{#each generatedVocabs}}
 export { default as {{vocabNameUpperCase}} } from "./GeneratedVocab/{{vocabNameUpperCase}}";
 {{/each}}
+{{/if}}
 {{else}}
 {{#each generatedVocabs}}
 module.exports.{{vocabNameUpperCase}} = require("./GeneratedVocab/{{vocabNameUpperCase}}");
