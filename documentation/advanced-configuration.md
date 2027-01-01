@@ -23,13 +23,13 @@ options from the project root directory:
 Local vocabulary file:
 
 ```shell
-node src/index.js generate --inputResources ./example/vocab/PetRock.ttl --noPrompt
+node src/index.js generate --inputResources ./example/vocab/PetRock.ttl
 ```
 
 Remote vocabulary file:
 
 ```shell
-node src/index.js generate --inputResources https://schema.org/version/latest/schema-snippet.ttl --noPrompt
+node src/index.js generate --inputResources https://schema.org/version/latest/schema-snippet.ttl
 ```
 
 Multiple local vocabulary files:
@@ -50,7 +50,7 @@ node index.js generate --inputResources https://schema.org/version/latest/schema
 Enhance selected terms with multilingual translations:
 
 ```shell
-node index.js generate --inputResources https://schema.org/version/latest/schema.ttl --termSelectionResource ./example/vocab/our-translations-for-schema-dot-org.ttl --noPrompt
+node index.js generate --inputResources https://schema.org/version/latest/schema.ttl --termSelectionResource ./example/vocab/our-translations-for-schema-dot-org.ttl
 ```
 
 Collecting multiple (remote in this example) vocabularies into one bundled vocab

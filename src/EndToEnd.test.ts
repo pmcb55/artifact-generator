@@ -30,7 +30,6 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [errorFilename],
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -49,7 +48,6 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [errorFilename],
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -70,7 +68,6 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [errorFilename],
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -101,7 +98,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
         }),
       );
 
@@ -155,7 +151,6 @@ describe("End-to-end tests", () => {
           vocabListFile: "./test/resources/yamlConfig/vocab-rdflib.yml",
           outputDirectory,
           supportBundling: true,
-          noPrompt: true,
         }),
       );
 
@@ -195,7 +190,6 @@ describe("End-to-end tests", () => {
             "./test/resources/yamlConfig/vocab-rdf-library-java-rdf4j.yml",
           outputDirectory,
           supportBundling: true,
-          noPrompt: true,
         }),
       );
 
@@ -239,7 +233,6 @@ describe("End-to-end tests", () => {
             "./test/resources/yamlConfig/vocab-rdf-library-javascript-rdf-data-factory.yml",
           outputDirectory,
           supportBundling: true,
-          noPrompt: true,
         }),
       );
 
@@ -282,7 +275,6 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -330,7 +322,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -404,7 +395,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -447,7 +437,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -503,7 +492,6 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -546,7 +534,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -578,7 +565,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -607,7 +593,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -633,7 +618,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -666,7 +650,6 @@ describe("End-to-end tests", () => {
           artifactNameSuffix: "",
           license: { name: "MIT" },
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -699,7 +682,6 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -727,7 +709,6 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           vocabListFile: "./test/resources/vocab/vocab-list.yml",
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -772,7 +753,6 @@ describe("End-to-end tests", () => {
           // The output directory must be set, because a default value will be
           // set by yargs normally.
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -813,7 +793,6 @@ describe("End-to-end tests", () => {
           // The output directory must be set, because a default value will be
           // set by yargs normally.
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -840,7 +819,6 @@ describe("End-to-end tests", () => {
           // The output directory must be set, because a default value will be
           // set by yargs normally.
           outputDirectory,
-          noPrompt: true,
         }),
       );
 

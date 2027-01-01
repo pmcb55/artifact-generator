@@ -312,6 +312,19 @@ export class ArtifactGenerator {
           );
         }),
     );
+
+    if (vocabDatasets.length === 1) {
+      this.artifactData.bundleName =
+        this.artifactData.bundleName || vocabDatasets[0].vocabNameUpperCase;
+      this.artifactData.singleVocabBundle = true;
+      this.artifactData.vocabNameUpperCase =
+        vocabDatasets[0].vocabNameUpperCase;
+    } else {
+      this.artifactData.bundleName =
+        this.artifactData.bundleName ||
+        this.artifactData.artifactName.replace(/-/g, "_");
+    }
+
     return vocabDatasets;
   }
 
