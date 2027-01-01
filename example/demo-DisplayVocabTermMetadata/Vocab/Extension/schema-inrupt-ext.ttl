@@ -11,7 +11,7 @@ prefix dalicc: <http://dalicc.net/licenselibrary/>
 
 prefix schema: <https://schema.org/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
 
 #
@@ -25,7 +25,7 @@ prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
 schema_inrupt_ext: a owl:Ontology, inrupt_gen:OntologyExtension ;
     owl:versionInfo "0.0.1" ;
     owl:versionIRI <https://inrupt.com/vocab/extension/schema/0.0.1> ;
-    dcterms:creator <https://inrupt.com/profile/card/#us> ;
+    dcterms:creator <https://pmcb.me> ;
     dcterms:issued "2019/06/18"^^xsd:date ;
     dcterms:title "Inrupt extension adding multilingual meta-data for Schema.org terms" ;
     dcterms:description """Inrupt extension to Schema.org terms providing

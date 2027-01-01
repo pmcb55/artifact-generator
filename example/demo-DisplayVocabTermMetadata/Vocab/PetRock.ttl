@@ -6,7 +6,7 @@ prefix sh:      <http://www.w3.org/ns/shacl#>
 prefix dcterms: <http://purl.org/dc/terms/>
 prefix dalicc:  <http://dalicc.net/licenselibrary/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 prefix pet_rock:   <https://namespace.inrupt.com/vocab/demo/PetRock/>
 

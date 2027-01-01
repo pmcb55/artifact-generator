@@ -113,7 +113,7 @@ export const SCHEMA_DOT_ORG = {
 };
 
 const ARTIFACT_GENERATOR_NAMESPACE =
-  "https://inrupt.com/vocab/tool/artifact_generator/";
+  "https://w3id.org/lit/vocab/artifact_generator/";
 export const ARTIFACT_GENERATOR = {
   ConstantString: rdf.namedNode(
     `${ARTIFACT_GENERATOR_NAMESPACE}ConstantString`,
