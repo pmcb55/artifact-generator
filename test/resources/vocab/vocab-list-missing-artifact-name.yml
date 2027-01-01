@@ -57,7 +57,7 @@ vocabList:
   - descriptionFallback: Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext-no-author.ttl
+    termSelectionResource: schema-lit-ext-no-author.ttl
   - descriptionFallback: Vocab for testing predicate types...
     nameAndPrefixOverride: override-name
     inputResources:

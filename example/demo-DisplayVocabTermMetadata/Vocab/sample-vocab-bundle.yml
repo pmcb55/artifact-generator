@@ -84,14 +84,14 @@ vocabList:
     widocoLanguages: en-es
 
   - descriptionFallback: Inrupt-determined cherry-picked Schema.org terms (that include label and comment translations)
-    nameAndPrefixOverride: schema_inrupt
+    nameAndPrefixOverride: schema_lit
     widocoLanguages: en-es-de-it-fr
     # So here we are pulling in the entire Schema.org vocabulary...
     inputResources:
       - https://schema.org/version/latest/schemaorg-current-https.ttl
     # ...but here we are selectively choosing which terms we want (and
     # optionally adding more metadata for each of those chosen terms).
-    termSelectionResource: ./Extension/schema-inrupt-ext.ttl
+    termSelectionResource: ./Extension/schema-lit-ext.ttl
 
 #  - descriptionFallback: Example of options - such as this description if the vocab itself doesn't provide one!
 #    # What inputs to use - all terms from all input resources will be merged.
@@ -122,4 +122,4 @@ vocabList:
 #    # those.
 #    ignoreNonVocabTerms: true
 #    # Only select the specific terms from the source vocabs described in this vocab:
-#    termSelectionResource: ./Extension/schema-inrupt-ext.ttl
+#    termSelectionResource: ./Extension/schema-lit-ext.ttl

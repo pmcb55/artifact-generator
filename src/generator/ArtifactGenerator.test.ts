@@ -38,7 +38,7 @@ describe("Artifact Generator unit tests", () => {
       ).toBe(true);
       expect(
         fs.existsSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         ),
       ).toBe(true);
 
@@ -47,7 +47,7 @@ describe("Artifact Generator unit tests", () => {
         .toString();
       expect(indexOutput).toEqual(
         expect.stringContaining(
-          `module.exports.SCHEMA_INRUPT_EXT = require("./GeneratedVocab/SCHEMA_INRUPT_EXT")`,
+          `module.exports.SCHEMA_LIT_EXT = require("./GeneratedVocab/SCHEMA_LIT_EXT")`,
         ),
       );
 

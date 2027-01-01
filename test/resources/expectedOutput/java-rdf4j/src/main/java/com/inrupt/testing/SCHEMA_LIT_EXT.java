@@ -31,8 +31,8 @@ import com.inrupt.solid.common.vocab.VocabTermImpl;
  *
  * Namespace IRI: [https://schema.org/]
  */
-public class SCHEMA_INRUPT_EXT implements Vocab {
-    public static final String PREFIX = "schema_inrupt_ext";
+public class SCHEMA_LIT_EXT implements Vocab {
+    public static final String PREFIX = "schema_lit_ext";
     public static final String NAMESPACE = "https://schema.org/";
 
     public static final IRI NAMESPACE_IRI = SimpleValueFactory.getInstance().createIRI("https://schema.org/");

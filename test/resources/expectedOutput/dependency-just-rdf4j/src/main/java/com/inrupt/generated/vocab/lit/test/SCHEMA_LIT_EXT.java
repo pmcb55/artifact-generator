@@ -28,8 +28,8 @@ import org.eclipse.rdf4j.model.impl.SimpleValueFactory;
  *
  * Namespace IRI: [https://schema.org/]
  */
-public class SCHEMA_INRUPT_EXT {
-    public static final String PREFIX = "schema_inrupt_ext";
+public class SCHEMA_LIT_EXT {
+    public static final String PREFIX = "schema_lit_ext";
     public static final String NAMESPACE = "https://schema.org/";
 
     public static final ValueFactory valueFactory = SimpleValueFactory.getInstance();

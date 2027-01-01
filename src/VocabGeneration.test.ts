@@ -379,7 +379,7 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
       inputResources: [
         "https://schema.org/version/latest/schemaorg-current-https.ttl",
       ],
-      // termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+      // termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
       descriptionFallback: "Needs a description...",
       nameAndPrefixOverride: "schema",
       namespaceIriOverride: "https://schema.org/",

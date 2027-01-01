@@ -24,4 +24,4 @@ jobs:
         echo ""
         echo "    npm install @pmcb55/artifact-generator"
       env:
-        NODE_AUTH_TOKEN: ${{ secrets.INRUPT_NPM_TOKEN }}
+        NODE_AUTH_TOKEN: ${{ secrets.LIT_NPM_TOKEN }}

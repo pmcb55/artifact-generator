@@ -11,7 +11,7 @@
     <name>generated-vocab-TEST</name>
     <description>Bundle of [1] vocabulary that bundles the following:
 
- - schema_inrupt_ext: Inrupt extension to Schema.org terms.</description>
+ - schema_lit_ext: Inrupt extension to Schema.org terms.</description>
 
     <developers>
         <developer>

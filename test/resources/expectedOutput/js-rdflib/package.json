@@ -1,7 +1,7 @@
 {
   "name": "@pmcb55/generated-vocab-common-TEST",
   "version": "10.11.12",
-  "description": "Bundle of vocabularies that includes the following:\n\n - schema_inrupt_ext: Extension to Schema.org terms providing multilingual alternative names and translations for comments (e.g. for use directly as labels or tool-tips in user interfaces or error messages)",
+  "description": "Bundle of vocabularies that includes the following:\n\n - schema_lit_ext: Extension to Schema.org terms providing multilingual alternative names and translations for comments (e.g. for use directly as labels or tool-tips in user interfaces or error messages)",
   "main": "index.js",
   "sideEffects": false,
   "scripts": {

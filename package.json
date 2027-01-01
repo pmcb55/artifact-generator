@@ -21,7 +21,7 @@
     "typecheck": "tsc --noEmit",
     "preversion": "npm test"
   },
-  "author": "Inrupt, Inc.",
+  "author": "https://pmcb.me",
   "contributors": [
     "Jarlath Holleran (https://github.com/jholleran)",
     "Pat McBennett (https://github.com/pmcb55)",

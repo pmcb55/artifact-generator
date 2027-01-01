@@ -39,7 +39,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ./schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext.ttl
+    termSelectionResource: schema-lit-ext.ttl
 
   - descriptionFallback: Some dummy online vocabulary
     nameAndPrefixOverride: dummy

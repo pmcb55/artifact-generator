@@ -11,7 +11,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ./schema-snippet.ttl
-    termSelectionFile: schema-inrupt-ext.ttl
+    termSelectionFile: schema-lit-ext.ttl
 
   - descriptionFallback: Vocab for testing predicate types...
     nameAndPrefixOverride: override-name

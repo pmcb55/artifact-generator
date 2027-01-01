@@ -5,7 +5,7 @@ const { PET_ROCK } = require("my-generated-vocab-bundle");
 const { TIME } = require("my-generated-vocab-bundle");
 // Pull in our cherry-picked terms from Schema.org that have translations into
 // multiple languages.
-const { SCHEMA_INRUPT } = require("my-generated-vocab-bundle");
+const { SCHEMA_LIT } = require("my-generated-vocab-bundle");
 
 const logQ = (msg) => console.log(`Question: ${msg}`);
 const logA = (msg) => console.log(`Answer: ${msg}`);
@@ -60,22 +60,22 @@ logQ(`What does Schema.org mean by a 'Person' (but in Italian please)?`);
 logA(
   `(Well, Schema.org only provides English descriptions, but our Inrupt extension conveniently tells us):`,
 );
-logA(`  ${SCHEMA_INRUPT.Person.asLanguage("it").comment}`);
+logA(`  ${SCHEMA_LIT.Person.asLanguage("it").comment}`);
 logA(`(In English, that would be):`);
-logA(`  ${SCHEMA_INRUPT.Person.comment}`);
+logA(`  ${SCHEMA_LIT.Person.comment}`);
 
 logSpacer();
 logQ(`Do you know what Schema.org means by a 'Person' in Slovak...?`);
 logA(
   `(Well no, Inrupt doesn't yet provide Slovak translations, but we'll seamlessly fallback to English):`,
 );
-logA(`  ${SCHEMA_INRUPT.Person.asLanguage("sk").comment}`);
+logA(`  ${SCHEMA_LIT.Person.asLanguage("sk").comment}`);
 
 logSpacer();
 logQ(`Is the term 'Person' in Schema.org a Class or Property...?`);
-logA(`  Is it a Class: [${SCHEMA_INRUPT.Person.isRdfClass}]`);
-logA(`  Is it a Property: [${SCHEMA_INRUPT.Person.isRdfProperty}]`);
-SCHEMA_INRUPT.Person.type.forEach((elem) => logA(`  Types: [${elem.value}]`));
+logA(`  Is it a Class: [${SCHEMA_LIT.Person.isRdfClass}]`);
+logA(`  Is it a Property: [${SCHEMA_LIT.Person.isRdfProperty}]`);
+SCHEMA_LIT.Person.type.forEach((elem) => logA(`  Types: [${elem.value}]`));
 
 logSpacer();
 logQ(`Is the term 'shininess' in PetRock a Class or Property...?`);

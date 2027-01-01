@@ -39,5 +39,5 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ../vocab/schema-snippet.ttl
-    termSelectionResource: ../vocab/schema-inrupt-ext.ttl
+    termSelectionResource: ../vocab/schema-lit-ext.ttl
     namespaceIriOverride: https://schema.org/

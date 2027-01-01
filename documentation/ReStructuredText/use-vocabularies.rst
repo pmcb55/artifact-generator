@@ -140,26 +140,26 @@ be rewritten as follows:
   example, the ``FOAF.firstName`` is a convenience object that includes the
   ``http://xmlns.com/foaf/0.1/firstName`` IRI.
 
-.. _SCHEMA_INRUPT:
+.. _SCHEMA_LIT:
 
-- ``SCHEMA_INRUPT`` is Inrupt's extension of the `schema.org
+- ``SCHEMA_LIT`` is Inrupt's extension of the `schema.org
   Vocabulary <http://schema.org>`_. It provides convenience objects for
   a **subset** of terms from the `schema.org Vocabulary`_, adding
   language tags/translations to labels and comments if missing from
   schema.org.
 
-  By limiting the number of terms, ``SCHEMA_INRUPT`` aims to make
+  By limiting the number of terms, ``SCHEMA_LIT`` aims to make
   working with select terms from Schema.org easier. Schema.org
   currently defines over 2,500 terms (see `Organisation of Schema.org
   <https://schema.org/docs/schemas.html>`_), whereas most applications
   (including Solid itself) only require specialized subsets of those
-  terms. SCHEMA_INRUPT, which consists of a small set of generally
+  terms. SCHEMA_LIT, which consists of a small set of generally
   applicable terms, reduces noise, clutter and bundle sizes.
 
-  If you require a Schema.org term not in SCHEMA_INRUPT, you can
+  If you require a Schema.org term not in SCHEMA_LIT, you can
   use the term's IRI string directly in your own code, create your own
   extension vocabulary, or request that Inrupt add that term to
-  SCHEMA_INRUPT.
+  SCHEMA_LIT.
 
 - ``VCARD`` provides convenience objects for the `vCard
   Vocabulary <https://www.w3.org/2006/vcard/ns-2006.html>`_. For

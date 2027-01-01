@@ -12,7 +12,7 @@ prefix dalicc: <http://dalicc.net/licenselibrary/>
 prefix schema: <https://schema.org/>
 
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
-prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
+prefix schema_lit_ext: <https://w3id.org/lit/vocab/extension/schema/>
 
 #
 # Extensions deliberately add (i.e., extend) existing terms in existing
@@ -22,7 +22,7 @@ prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
 # So we very deliberately re-use the underlying vocab's namespace, but use our
 # own prefix to try and differentiate.
 #
-schema_inrupt_ext: a owl:Ontology, lit_gen:OntologyExtension ;
+schema_lit_ext: a owl:Ontology, lit_gen:OntologyExtension ;
     owl:versionInfo "0.0.1" ;
     owl:versionIRI <https://inrupt.com/vocab/extension/schema/0.0.1> ;
     dcterms:creator <https://pmcb.me> ;
@@ -37,7 +37,7 @@ schema_inrupt_ext: a owl:Ontology, lit_gen:OntologyExtension ;
  bundle size when generating programming language artifacts that provide
  convenient constants for just these selected terms, rather than including the
  over 2,500 terms currently defined in Schema.org).""" ;
-    vann:preferredNamespacePrefix "schema_inrupt_ext" ;
+    vann:preferredNamespacePrefix "schema_lit_ext" ;
     vann:preferredNamespaceUri "https://schema.org/" ;
     dcterms:license dalicc:MIT .
 
@@ -46,7 +46,7 @@ schema_inrupt_ext: a owl:Ontology, lit_gen:OntologyExtension ;
 # We need this term internally when generating source-code artifacts from vocabularies.
 #
 schema:alternateName
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Alternate Name"@en ;
     schema:alternateName "Nom alternatif"@fr ;
     schema:alternateName "Anderer Name"@de ;
@@ -60,7 +60,7 @@ schema:alternateName
 
 
 schema:Organization
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Organization"@en ;
     schema:alternateName "Organisation"@fr ;
     schema:alternateName "Organisation"@de ;
@@ -72,7 +72,7 @@ schema:Organization
     rdfs:comment "Un'organizzazione come una scuola, una ONG, una società, un club, ecc."@it .
 
 schema:Person
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Person"@en ;
     schema:alternateName "La personne"@fr ;
     schema:alternateName "Person"@de ;
@@ -85,7 +85,7 @@ schema:Person
 
 
 schema:givenName
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Given Name"@en ;
     schema:alternateName "Prénom"@fr ;
     schema:alternateName "Vorname"@de ;
@@ -97,7 +97,7 @@ schema:givenName
     rdfs:comment "Nome di battesimo. Negli Stati Uniti, il primo nome di una persona. Questo può essere usato insieme a familyName al posto della proprietà name."@it .
 
 schema:familyName a rdf:Property ;
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Family Name"@en ;
     schema:alternateName "Nom de famille"@fr ;
     schema:alternateName "Nachname"@de ;
@@ -109,7 +109,7 @@ schema:familyName a rdf:Property ;
     rdfs:comment "Cognome. Negli Stati Uniti, il cognome di una persona. Questo può essere usato insieme a givenName al posto della proprietà name."@it .
 
 schema:birthDate
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Date of birth"@en ;
     schema:alternateName "Date de naissance"@fr ;
     schema:alternateName "Geburtsdatum"@de ;
@@ -121,7 +121,7 @@ schema:birthDate
     rdfs:comment "Data di nascita."@it .
 
 schema:gender
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Gender"@en ;
     schema:alternateName "Le genre"@fr ;
     schema:alternateName "Geschlecht"@de ;
@@ -133,7 +133,7 @@ schema:gender
     rdfs:comment "Genere di qualcosa, tipicamente una Persona, ma possibilmente anche personaggi di fantasia, animali, ecc. Sebbene sia possibile utilizzare https://schema.org/Male e https://schema.org/Female, le stringhe di testo sono accettabili anche per le persone che non identificarsi come un genere binario. La proprietà di genere può anche essere utilizzata in senso esteso per coprire ad es. il genere delle squadre sportive. Come per il genere degli individui, non cerchiamo di enumerare tutte le possibilità. Uno SportsTeam di sesso misto può essere indicato con un valore di testo 'Misto'."@it .
 
 schema:additionalName
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     rdfs:label "additionalName" ;
     schema:alternateName "Additional Name"@en ;
     schema:alternateName "Nom additionnel"@fr ;
@@ -146,7 +146,7 @@ schema:additionalName
     rdfs:comment "Un nome aggiuntivo per una persona può essere usato per un secondo nome."@it .
 
 schema:license
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "License"@en ;
     schema:alternateName "License"@fr ;
     schema:alternateName "Lizenz"@de ;
@@ -158,7 +158,7 @@ schema:license
     rdfs:comment "Un documento di licenza che si applica a questo contenuto, generalmente indicato dall'URL."@it .
 
 schema:name
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Name"@en ;
     schema:alternateName "Nom"@fr ;
     schema:alternateName "Name"@de ;
@@ -170,7 +170,7 @@ schema:name
     rdfs:comment "Il nome dell'articolo."@it .
 
 schema:text
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Text"@en ;
     schema:alternateName "Texte"@fr ;
     schema:alternateName "Text"@de ;
@@ -182,7 +182,7 @@ schema:text
     rdfs:comment "Il contenuto testuale di questo CreativeWork."@it .
 
 schema:identifier
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     rdfs:seeAlso <https://schema.org/docs/datamodel.html#identifierBg> ;
     schema:alternateName "Identifer"@en ;
     schema:alternateName "Identifiant"@fr ;
@@ -195,7 +195,7 @@ schema:identifier
     rdfs:comment "La proprietà identificatore rappresenta qualsiasi tipo di identificatore per qualsiasi tipo di Cosa, come ISBN, codici GTIN, UUID ecc. Schema.org fornisce proprietà dedicate per rappresentare molti di questi, sia come stringhe di testo o come collegamenti URL (URI). Vedere le note di fondo per maggiori dettagli."@it .
 
 schema:description
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Description"@en ;
     schema:alternateName "Description"@fr ;
     schema:alternateName "Beschreibung"@de ;
@@ -207,7 +207,7 @@ schema:description
     rdfs:comment "Una descrizione dell'articolo."@it .
 
 schema:ImageObject
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Image"@en ;
     schema:alternateName "Image"@fr ;
     schema:alternateName "Bild"@de ;
@@ -219,7 +219,7 @@ schema:ImageObject
     rdfs:comment "Un file immagine."@it .
 
 schema:image
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     rdfs:seeAlso <https://schema.org/ImageObject> ;
     rdfs:seeAlso <https://schema.org/URL> ;
     schema:alternateName "Image"@en ;
@@ -233,7 +233,7 @@ schema:image
     rdfs:comment "Un'immagine dell'articolo. Può essere un URL o un ImageObject completamente descritto."@it .
 
 schema:url
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "URL"@en ;
     schema:alternateName "URL"@fr ;
     schema:alternateName "URL"@de ;
@@ -245,7 +245,7 @@ schema:url
     rdfs:comment "URL dell'articolo."@it .
 
 schema:URL
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Datatype URL"@en ;
     schema:alternateName "URL du type de données"@fr ;
     schema:alternateName "Datentyp-URL"@de ;
@@ -257,7 +257,7 @@ schema:URL
     rdfs:comment "URL del tipo di dati."@it .
 
 schema:startTime
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Start time"@en ;
     schema:alternateName "Heure de début"@fr ;
     schema:alternateName "Startzeit"@de ;
@@ -277,7 +277,7 @@ Tenga en cuenta que Event usa startDate / endDate en lugar de startTime / endTim
 Nota che Event utilizza startDate / endDate invece di startTime / endTime, anche quando descrive le date con gli orari. Questa situazione potrebbe essere chiarita in future revisioni."""@it .
 
 schema:endTime
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "End time"@en ;
     schema:alternateName "Heure de fin"@fr ;
     schema:alternateName "Endzeit"@de ;
@@ -297,7 +297,7 @@ Tenga en cuenta que Event usa startDate / endDate en lugar de startTime / endTim
 Nota che Event utilizza startDate / endDate invece di startTime / endTime, anche quando descrive le date con gli orari. Questa situazione potrebbe essere chiarita in future revisioni."""@it .
 
 schema:startDate
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Start date"@en ;
     schema:alternateName "Date de début"@fr ;
     schema:alternateName "Anfangsdatum"@de ;
@@ -309,7 +309,7 @@ schema:startDate
     rdfs:comment "La data e l'ora di inizio dell'articolo (in formato data ISO 8601)."@it .
 
 schema:endDate
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "End date"@en ;
     schema:alternateName "Date de fin"@fr ;
     schema:alternateName "Endtermin"@de ;
@@ -321,7 +321,7 @@ schema:endDate
     rdfs:comment "La data e l'ora di fine dell'articolo (in formato data ISO 8601)."@it .
 
 schema:email
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "EMail"@en ;
     schema:alternateName "E-mail"@fr ;
     schema:alternateName "EMail"@de ;
@@ -336,7 +336,7 @@ schema:email
 # Terms added initially to help describe Verifiable Credentials.
 #
 schema:MedicalTherapy
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Medical therapy"@en ;
     schema:alternateName "Thérapie médicale"@fr ;
     schema:alternateName "Medizinische Therapie"@de ;
@@ -348,7 +348,7 @@ schema:MedicalTherapy
     rdfs:comment "Qualsiasi intervento medico progettato per prevenire, trattare e curare malattie e condizioni mediche umane, comprese le terapie curative e palliative. Le terapie mediche sono tipicamente processi di cura che si basano su farmacoterapia, terapia comportamentale, terapia di supporto (con liquidi o nutrizione per esempio) o disintossicazione (ad esempio emodialisi) volti a migliorare o prevenire una condizione di salute."@it .
 
 schema:primaryPrevention
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Primary prevention"@en ;
     schema:alternateName "Prévention primaire"@fr ;
     schema:alternateName "Primärprävention"@de ;
@@ -360,7 +360,7 @@ schema:primaryPrevention
     rdfs:comment "Una terapia preventiva utilizzata per prevenire il verificarsi iniziale della condizione medica, come la vaccinazione."@it .
 
 schema:EducationalOccupationalCredential
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Educational occupational credential"@en ;
     schema:alternateName "Diplôme professionnel d'études"@fr ;
     schema:alternateName "Berufsausbildungsnachweis"@de ;
@@ -372,7 +372,7 @@ schema:EducationalOccupationalCredential
     rdfs:comment "Una credenziale educativa o professionale. Un diploma, titolo accademico, certificazione, qualifica, badge, ecc., Che possono essere rilasciati a una persona o altra entità che soddisfi i requisiti definiti dal credenziale."@it .
 
 schema:qualifications
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Qualifications"@en ;
     schema:alternateName "Qualifications"@fr ;
     schema:alternateName "Qualifikationen"@de ;
@@ -384,7 +384,7 @@ schema:qualifications
     rdfs:comment "Qualifiche specifiche richieste per questo ruolo o occupazione."@it .
 
 schema:attendee
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Attendee"@en ;
     schema:alternateName "Participante"@fr ;
     schema:alternateName "Teilnehmerin"@de ;
@@ -399,7 +399,7 @@ schema:attendee
 # Address information.
 #
 schema:PostalAddress
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Postal address"@en ;
     schema:alternateName "Adresse postale"@fr ;
     schema:alternateName "Anschrift"@de ;
@@ -411,7 +411,7 @@ schema:PostalAddress
     rdfs:comment "L'indirizzo di posta."@it .
 
 schema:address
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Address"@en ;
     schema:alternateName "Adresse"@fr ;
     schema:alternateName "Die Anschrift"@de ;
@@ -423,7 +423,7 @@ schema:address
     rdfs:comment "Indirizzo fisico dell'articolo."@it .
 
 schema:streetAddress
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Street address"@en ;
     schema:alternateName "Adresse de la rue"@fr ;
     schema:alternateName "Adresse"@de ;
@@ -435,7 +435,7 @@ schema:streetAddress
     rdfs:comment "L'indirizzo stradale. Per esempio, 1600 Amphitheatre Pkwy."@it .
 
 schema:addressLocality
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Address locality"@en ;
     schema:alternateName "Adresse localité"@fr ;
     schema:alternateName "Adresse Ort"@de ;
@@ -447,7 +447,7 @@ schema:addressLocality
     rdfs:comment "La località in cui si trova l'indirizzo e che si trova nella regione. Ad esempio, Mountain View."@it .
 
 schema:addressRegion
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Address region"@en ;
     schema:alternateName "Région de l'adresse"@fr ;
     schema:alternateName "Adressregion"@de ;
@@ -459,7 +459,7 @@ schema:addressRegion
     rdfs:comment "La regione in cui si trova la località e che si trova nel paese. Ad esempio, la California o un'altra divisione amministrativa di primo livello appropriata."@it .
 
 schema:postalCode
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Postal code"@en ;
     schema:alternateName "Code postal"@fr ;
     schema:alternateName "Postleitzahl"@de ;
@@ -471,7 +471,7 @@ schema:postalCode
     rdfs:comment "Il codice postale. Ad esempio, 94043."@it .
 
 schema:addressCountry
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Address country"@en ;
     schema:alternateName "Pays de l'adresse"@fr ;
     schema:alternateName "Adressland"@de ;
@@ -486,7 +486,7 @@ schema:addressCountry
 # General terms...
 #
 schema:accessCode
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Access code"@en ;
     schema:alternateName "Code d'accès"@fr ;
     schema:alternateName "Zugangscode"@de ;
@@ -498,7 +498,7 @@ schema:accessCode
     rdfs:comment "Password, PIN o codice di accesso necessari per la consegna (ad es. da un armadietto)."@it .
 
 schema:accountId
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Account ID"@en ;
     schema:alternateName "Identifiant de compte"@fr ;
     schema:alternateName "Konto-ID"@de ;
@@ -510,7 +510,7 @@ schema:accountId
     rdfs:comment "L'identificativo dell'account a cui verrà applicato il pagamento."@it .
 
 schema:serialNumber
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Serial number"@en ;
     schema:alternateName "Numéro de série"@fr ;
     schema:alternateName "Seriennummer"@de ;
@@ -528,7 +528,7 @@ schema:serialNumber
     rdfs:comment "."@it .
 
 schema:Product
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Produit"@fr ;
     schema:alternateName "Produkt"@de ;
     schema:alternateName "Producto"@es ;
@@ -547,7 +547,7 @@ schema:Product
  programma televisivo trasmesso in streaming online."""@it .
 
 schema:productID
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Product ID"@en ;
     schema:alternateName "Identifiant du produit"@fr ;
     schema:alternateName "Produkt ID"@de ;
@@ -559,7 +559,7 @@ schema:productID
     rdfs:comment "L'identificatore del prodotto, ad esempio ISBN. Ad esempio: meta itemprop=\"productID\" content=\"isbn:123-456-789\"."@it .
 
 schema:brand
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Brand"@en ;
     schema:alternateName "Marque"@fr ;
     schema:alternateName "Marke"@de ;
@@ -571,7 +571,7 @@ schema:brand
     rdfs:comment "I marchi associati a un prodotto o servizio o i marchi gestiti da un'organizzazione o da un uomo d'affari."@it .
 
 schema:model
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Model"@en ;
     schema:alternateName "Modèle"@fr ;
     schema:alternateName "Modell"@de ;
@@ -583,7 +583,7 @@ schema:model
     rdfs:comment "Il modello del prodotto. Utilizzare con l'URL di un ProductModel o una rappresentazione testuale dell'identificatore del modello. L'URL del ProductModel può provenire da una fonte esterna. Si consiglia di fornire anche identificatori di prodotto efficaci tramite le proprietà gtin8/gtin13/gtin14 e mpn."@it .
 
 schema:exifData
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "EXIF data"@en ;
     schema:alternateName "Données EXIF"@fr ;
     schema:alternateName "EXIF-Daten"@de ;
@@ -595,7 +595,7 @@ schema:exifData
     rdfs:comment "Dati exif per questo oggetto."@it .
 
 schema:member
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName ""@en ;
     schema:alternateName ""@fr ;
     schema:alternateName ""@de ;
@@ -607,7 +607,7 @@ schema:member
     rdfs:comment "Un membro di un'organizzazione o un membro del programma. Le organizzazioni possono essere membri di organizzazioni; L'iscrizione al programma è in genere per individui."@it .
 
 schema:Event
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Event"@en ;
     schema:alternateName "Événement"@fr ;
     schema:alternateName "Ereignis"@de ;
@@ -619,7 +619,7 @@ schema:Event
     rdfs:comment "Un evento che si svolge in un determinato momento e luogo, ad esempio un concerto, una conferenza o un festival. Le informazioni sulla bigliettazione possono essere aggiunte tramite la struttura delle offerte."@it .
 
 schema:value
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Value"@en ;
     schema:alternateName "Valeur"@fr ;
     schema:alternateName "Wert"@de ;
@@ -631,7 +631,7 @@ schema:value
     rdfs:comment "Valore del valore quantitativo o del nodo del valore della proprietà."@it .
 
 schema:distance
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Distance"@en ;
     schema:alternateName "Distance"@fr ;
     schema:alternateName "Abstand"@de ;
@@ -643,7 +643,7 @@ schema:distance
     rdfs:comment "La distanza percorsa, ad esempio esercitando o viaggiando."@it .
 
 schema:latitude
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Latitude"@en ;
     schema:alternateName "Latitude"@fr ;
     schema:alternateName "Breite"@de ;
@@ -655,7 +655,7 @@ schema:latitude
     rdfs:comment "Latitudine di una posizione. Ad esempio 37.42242 (WGS 84)."@it .
 
 schema:longitude
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Longitude"@en ;
     schema:alternateName "Longitude"@fr ;
     schema:alternateName "Länge"@de ;
@@ -667,7 +667,7 @@ schema:longitude
     rdfs:comment "Longitudine di una posizione. Ad esempio -122.08585 (WGS 84)."@it .
 
 schema:dateModified
-    rdfs:isDefinedBy schema_inrupt_ext: ;
+    rdfs:isDefinedBy schema_lit_ext: ;
     schema:alternateName "Date modified"@en ;
     schema:alternateName "Date de modification"@fr ;
     schema:alternateName "Änderungsdatum"@de ;
@@ -682,7 +682,7 @@ schema:dateModified
 # Template for pulling in new terms!
 #
 #schema:
-#    rdfs:isDefinedBy schema_inrupt_ext: ;
+#    rdfs:isDefinedBy schema_lit_ext: ;
 #    schema:alternateName ""@en ;
 #    schema:alternateName ""@fr ;
 #    schema:alternateName ""@de ;

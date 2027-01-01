@@ -123,5 +123,4 @@ export const ARTIFACT_GENERATOR = {
 
 export const LIT_BEST_PRACTICE_NAMESPACE =
   "https://w3id.org/lit/vocab/bestPractice/";
-export const INRUPT_BEST_PRACTICE = {};
 export const LIT_BEST_PRACTICE_NAMESPACE_PREFIX = "lit_bp";

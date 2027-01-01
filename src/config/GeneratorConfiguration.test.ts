@@ -14,7 +14,7 @@ const EXPECTED_VOCAB_LIST_FROM_YAML = [
     descriptionFallback:
       "Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex",
     inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-    termSelectionResource: "test/resources/vocab/schema-inrupt-ext.ttl",
+    termSelectionResource: "test/resources/vocab/schema-lit-ext.ttl",
   },
   {
     descriptionFallback: "Some dummy online vocabulary",
@@ -44,7 +44,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ./schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext.ttl
+    termSelectionResource: schema-lit-ext.ttl
 `;
 
 describe("Generator configuration", () => {
@@ -467,7 +467,7 @@ describe("Generator configuration", () => {
         "test",
         "resources",
         "vocab",
-        "schema-inrupt-ext.ttl",
+        "schema-lit-ext.ttl",
       );
 
       const timeTermSelectionChanged = fs.statSync(

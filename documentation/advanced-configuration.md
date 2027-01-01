@@ -10,7 +10,7 @@
   not re-generated from templates (e.g., a `package-lock.json`) will not be
   affected by this option.
 - '--reportBestPracticeCompliance', or  '--bp': for each vocabulary, add a report
-  on it's compliance to the Inrupt vocabulary Best Practice guidelines (added to
+  on it's compliance to the LIT vocabulary Best Practice guidelines (added to
   the file's comment header)
 
 ## Generation configuration
@@ -247,15 +247,15 @@ vocabList:
     # generator will look in the source RDF vocabulary for the 
     # `vann:preferredNamespacePrefix` property, and if it is not defined the
     # generation will be interrupted.
-    nameAndPrefixOverride: schema-inrupt-ext
+    nameAndPrefixOverride: schema-lit-ext
     # When using only a portion of a large vocabulary, this option specifies a
     # second input vocabulary that defines the subset of terms that are to be 
     # generated from the `inputResources`. Moreover, it also enables adding
     # custom information to a vocabulary you don't have control over (e.g.,
     # adding translations for existing labels or comments, or overriding
     # existing values, or adding completely new terms, etc.). For an example,
-    # see https://github.com/pmcb55/artifact-generator/blob/develop/test/resources/vocab/schema-inrupt-ext.ttl.
-    termSelectionResource: ../test/resources/vocab/schema-inrupt-ext.ttl
+    # see https://github.com/pmcb55/artifact-generator/blob/develop/test/resources/vocab/schema-lit-ext.ttl.
+    termSelectionResource: ../test/resources/vocab/schema-lit-ext.ttl
 ```
 
 [Back to the homepage](../README.md)

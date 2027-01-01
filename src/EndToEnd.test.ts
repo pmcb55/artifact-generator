@@ -167,7 +167,7 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
       expect(output).toEqual(
@@ -208,12 +208,12 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJava}/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_INRUPT_EXT.java`,
+          `${outputDirectoryJava}/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_LIT_EXT.java`,
         )
         .toString();
       const expected = fs
         .readFileSync(
-          "test/resources/expectedOutput/dependency-just-rdf4j/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_INRUPT_EXT.java",
+          "test/resources/expectedOutput/dependency-just-rdf4j/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_LIT_EXT.java",
         )
         .toString();
       expect(output.substring(output.indexOf(" */"))).toBe(
@@ -255,7 +255,7 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
       expect(output).toEqual(expect.stringContaining('Person: _NS("Person"),'));
@@ -314,7 +314,7 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [
             "./test/resources/vocab/schema-snippet.ttl",
-            "./test/resources/vocab/schema-inrupt-ext.ttl",
+            "./test/resources/vocab/schema-lit-ext.ttl",
           ],
           outputDirectory,
           artifactVersion: "1.0.0",
@@ -333,7 +333,7 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -387,7 +387,7 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [
             "https://schema.org/Person.ttl",
-            "./test/resources/vocab/schema-inrupt-ext.ttl",
+            "./test/resources/vocab/schema-lit-ext.ttl",
           ],
           outputDirectory,
           artifactVersion: "1.0.0",
@@ -406,7 +406,7 @@ describe("End-to-end tests", () => {
 
       const indexOutput = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -431,7 +431,7 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
@@ -446,7 +446,7 @@ describe("End-to-end tests", () => {
 
       const indexOutput = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -465,7 +465,7 @@ describe("End-to-end tests", () => {
       const rdfFetchMock = {
         dataset: () => {
           return Resource.loadTurtleFileIntoDatasetPromise(
-            "./test/resources/vocab/schema-inrupt-ext.ttl",
+            "./test/resources/vocab/schema-lit-ext.ttl",
           );
         },
         headers: {
@@ -501,7 +501,7 @@ describe("End-to-end tests", () => {
 
       const indexOutput = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -528,7 +528,7 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
@@ -611,7 +611,7 @@ describe("End-to-end tests", () => {
       artifactGenerator = new ArtifactGenerator(
         new GeneratorConfiguration({
           _: ["generate"],
-          inputResources: ["./test/resources/vocab/schema-inrupt-ext.ttl"],
+          inputResources: ["./test/resources/vocab/schema-lit-ext.ttl"],
           outputDirectory,
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
@@ -629,7 +629,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          '"name": "@pmcb55/generated-vocab-schema-inrupt-ext",',
+          '"name": "@pmcb55/generated-vocab-schema-lit-ext",',
         ),
       );
     });
@@ -644,7 +644,7 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
@@ -661,7 +661,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          '"description": "Bundle of [1] vocabulary that bundles the following:\\n\\n - schema_inrupt_ext: Inrupt extension to Schema.org terms.',
+          '"description": "Bundle of [1] vocabulary that bundles the following:\\n\\n - schema_lit_ext: Inrupt extension to Schema.org terms.',
         ),
       );
     });
@@ -677,7 +677,7 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
@@ -693,7 +693,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          "schema_inrupt_ext: Inrupt extension to Schema.org terms.",
+          "schema_lit_ext: Inrupt extension to Schema.org terms.",
         ),
       );
     });
@@ -726,12 +726,12 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJava}/src/main/java/com/inrupt/testing/SCHEMA_INRUPT_EXT.java`,
+          `${outputDirectoryJava}/src/main/java/com/inrupt/testing/SCHEMA_LIT_EXT.java`,
         )
         .toString();
       const expected = fs
         .readFileSync(
-          "test/resources/expectedOutput/java-rdf4j/src/main/java/com/inrupt/testing/SCHEMA_INRUPT_EXT.java",
+          "test/resources/expectedOutput/java-rdf4j/src/main/java/com/inrupt/testing/SCHEMA_LIT_EXT.java",
         )
         .toString();
       expect(output.substring(output.indexOf(" */"))).toBe(
@@ -760,7 +760,7 @@ describe("End-to-end tests", () => {
 
       const outputSchemaExtension = fs
         .readFileSync(
-          `${outputDirectoryJS}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJS}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 

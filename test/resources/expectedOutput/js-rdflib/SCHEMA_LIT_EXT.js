@@ -13,8 +13,8 @@ const {VocabTermRdflib} = require('@inrupt/solid-common-vocab-rdflib')
 const _NAMESPACE = "https://schema.org/";
 function _NS (localName) { return (_NAMESPACE + localName) }
 
-const SCHEMA_INRUPT_EXT = {
-  PREFIX: 'schema-inrupt-ext',
+const SCHEMA_LIT_EXT = {
+  PREFIX: 'schema-lit-ext',
   NAMESPACE: _NAMESPACE,
   PREFIX_AND_NAMESPACE: { "schema": "https://schema.org/" },
   NS: _NS,
@@ -105,4 +105,4 @@ const SCHEMA_INRUPT_EXT = {
   END_OF_VOCAB: "End of vocab."
 }
 
-module.exports = SCHEMA_INRUPT_EXT;
+module.exports = SCHEMA_LIT_EXT;
