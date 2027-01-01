@@ -21,7 +21,7 @@ install it locally:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator <command> <options>
+   npx @pmcb55/artifact-generator <command> <options>
 
 Alternatively, you can install the generator locally and run:
 
@@ -29,14 +29,14 @@ Alternatively, you can install the generator locally and run:
 
    .. code-block:: sh
 
-      npm install @inrupt/artifact-generator
+      npm install @pmcb55/artifact-generator
 
 #. Run by referencing generator's :file:`index.js` from within the
    ``node_modules`` directory. For example:
 
    .. code-block:: sh
 
-      node node_modules/@inrupt/artifact-generator/index.js <command> <options>
+      node node_modules/@pmcb55/artifact-generator/index.js <command> <options>
 
 Commands
 --------
@@ -69,7 +69,7 @@ To see all available commands, you can specify the ``--help`` option:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator --help
+   npx @pmcb55/artifact-generator --help
 
 Options
 -------
@@ -100,14 +100,14 @@ To see all available options for the supported commands, specify the
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator <command> --help
+   npx @pmcb55/artifact-generator <command> --help
 
 For example, the following lists the options for the ``generate``
 command:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --help
+   npx @pmcb55/artifact-generator generate --help
 
 
 Generate Artifacts using the CLI
@@ -127,7 +127,7 @@ JavaScript artifact ``PET_ROCK.js``.
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl
+   npx @pmcb55/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl
 
 That is, the generate operation specifies the following options:
 
@@ -139,7 +139,7 @@ That is, the generate operation specifies the following options:
      - Set to the PetRock vocabulary's URI
        ``https://team.inrupt.net/public/vocab/PetRock.ttl``.
 
-You can run ``npx @inrupt/artifact-generator generate --help`` for more
+You can run ``npx @pmcb55/artifact-generator generate --help`` for more
 details on the options.
 
 The generate operation creates a JavaScript artifact ``PET_ROCK.js``
@@ -199,7 +199,7 @@ To generate an artifact using the two resources, pass the file paths to
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --inputResources ./Event.ttl ./Organization.ttl
+   npx @pmcb55/artifact-generator generate --inputResources ./Event.ttl ./Organization.ttl
 
 Create a Front-End JavaScript Artifact
 --------------------------------------
@@ -210,7 +210,7 @@ deactivate the bundling by setting ``--supportBundling`` to false:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl --supportBundling=false
+   npx @pmcb55/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl --supportBundling=false
 
 Rollup is the default option from the CLI. You can specify other
 bundlers (e.g., Parcel, Webpack, etc.) in the :ref:`YAML configuration
@@ -253,7 +253,7 @@ the ``--vocabListFile`` option:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator generate --vocabListFile ./example/mypetrock.yml
+   npx @pmcb55/artifact-generator generate --vocabListFile ./example/mypetrock.yml
 
 
 YAML Configuration Options
@@ -264,7 +264,7 @@ required options.
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator init
+   npx @pmcb55/artifact-generator init
 
 Once generated, you can customize the file as required.
 
@@ -307,7 +307,7 @@ ensure it is correctly formatted for artifact generation:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator validate --vocabListFile ./example/your-generator-config.yml
+   npx @pmcb55/artifact-generator validate --vocabListFile ./example/your-generator-config.yml
 
 Automatic Artifact Regeneration
 -------------------------------
@@ -318,7 +318,7 @@ and re-generate the artifacts in response to changes:
 
 .. code-block:: sh
 
-   npx @inrupt/artifact-generator watch --vocabListFile ./example/your-generator-config.yml
+   npx @pmcb55/artifact-generator watch --vocabListFile ./example/your-generator-config.yml
 
 The process runs in the foreground until you hit "Enter".
 
