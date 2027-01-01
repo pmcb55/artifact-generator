@@ -55,13 +55,13 @@ export class BestPracticeReportGenerator {
     reportSoFar.bestPractices = [
       {
         iri: curie(
-          `https://w3id.org/inrupt/vocab/bestPractice/namespace_IriProvidedExplicitly`,
+          `https://w3id.org/lit/vocab/bestPractice/namespace_IriProvidedExplicitly`,
         ),
         result: "PASS - namespace IRI provided explicitly.",
         subResults: [
           {
             iri: curie(
-              `https://w3id.org/inrupt/vocab/bestPractice/namespace_IriProvidedExplicitly_definedUsingVann`,
+              `https://w3id.org/lit/vocab/bestPractice/namespace_IriProvidedExplicitly_definedUsingVann`,
             ),
             result: `Detail - namespace IRI provided via VANN:preferredNamespaceUri.`,
           },
@@ -69,19 +69,19 @@ export class BestPracticeReportGenerator {
       },
       {
         iri: curie(
-          `https://w3id.org/inrupt/vocab/bestPractice/namespace_PrefixProvidedExplicitly`,
+          `https://w3id.org/lit/vocab/bestPractice/namespace_PrefixProvidedExplicitly`,
         ),
         result: "PASS - namespace prefix provided explicitly.",
         subResults: [
           {
             iri: curie(
-              `https://w3id.org/inrupt/vocab/bestPractice/namespace_PrefixProvidedExplicitly_definedUsingShacl`,
+              `https://w3id.org/lit/vocab/bestPractice/namespace_PrefixProvidedExplicitly_definedUsingShacl`,
             ),
             result: `Detail - namespace prefix provided via SHACL:declare.`,
           },
           {
             iri: curie(
-              `https://w3id.org/inrupt/vocab/bestPractice/namespace_PrefixProvidedExplicitly_definedUsingShacl_multipleValues`,
+              `https://w3id.org/lit/vocab/bestPractice/namespace_PrefixProvidedExplicitly_definedUsingShacl_multipleValues`,
             ),
             result: `Detail - multiple namespace prefixes provided via SHACL:declare and SHACL:prefix values of [XXX,YYY].`,
           },
@@ -89,7 +89,7 @@ export class BestPracticeReportGenerator {
       },
       {
         iri: curie(
-          `https://w3id.org/inrupt/vocab/bestPractice/namespace_IriDifferentFromVocabularyIri`,
+          `https://w3id.org/lit/vocab/bestPractice/namespace_IriDifferentFromVocabularyIri`,
         ),
         result: "FAIL - Namespace IRI different from vocabulary IRI.",
       },
