@@ -36,7 +36,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     artifactDirectoryName: JavaScript
     sourceFileExtension: js
 
@@ -46,7 +46,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates:
           - templateInternal: solidCommonVocabDependent/javascript/package.hbs
             fileName: package.json

@@ -27,7 +27,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     artifactDirectoryName: JavaScript
     sourceFileExtension: js
 

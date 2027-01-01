@@ -50,7 +50,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         bundleName: "AG-Demo"
 
         typescriptVersion: "^4.1.3"

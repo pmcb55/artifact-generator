@@ -97,7 +97,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
         }),
       );
 
@@ -274,7 +274,7 @@ describe("End-to-end tests", () => {
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -300,7 +300,7 @@ describe("End-to-end tests", () => {
       expect(
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
-        expect.stringContaining('"name": "@inrupt/generated-vocab-schema"'),
+        expect.stringContaining('"name": "@pmcb55/generated-vocab-schema"'),
       );
     });
 
@@ -321,7 +321,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -394,7 +394,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -436,7 +436,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -491,7 +491,7 @@ describe("End-to-end tests", () => {
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -533,7 +533,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -564,7 +564,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -578,7 +578,7 @@ describe("End-to-end tests", () => {
       );
     });
 
-    it("module names should by default start with @inrupt/generated-vocab-*", async () => {
+    it("module names should by default start with @pmcb55/generated-vocab-*", async () => {
       const outputDirectory =
         "test/Generated/UNIT_TEST/EndToEnd/module-default-name/";
       const outputDirectoryJavaScript = `${outputDirectory}${getArtifactDirectorySourceCode()}/JavaScript`;
@@ -592,7 +592,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -603,7 +603,7 @@ describe("End-to-end tests", () => {
       expect(
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
-        expect.stringContaining('"name": "@inrupt/generated-vocab-schema",'),
+        expect.stringContaining('"name": "@pmcb55/generated-vocab-schema",'),
       );
 
       deleteSync([`${outputDirectory}/*`]);
@@ -617,7 +617,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -629,7 +629,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          '"name": "@inrupt/generated-vocab-schema-inrupt-ext",',
+          '"name": "@pmcb55/generated-vocab-schema-inrupt-ext",',
         ),
       );
     });
@@ -649,7 +649,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -681,7 +681,7 @@ describe("End-to-end tests", () => {
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
-          moduleNamePrefix: "@inrupt/generated-vocab-",
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),

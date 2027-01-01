@@ -35,7 +35,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     sourceFileExtension: js
 
     rdfjsImplVersion: "^1.1.0"
@@ -44,7 +44,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates:
           - templateInternal: solidCommonVocabDependent/javascript/package.hbs
             fileName: package.json

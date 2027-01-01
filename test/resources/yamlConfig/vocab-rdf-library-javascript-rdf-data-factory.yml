@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     solidCommonVocabVersion: "^1.4.0"
     artifactDirectoryName: JavaScript
 
@@ -25,7 +25,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         rdfjsImplVersion: ^9.8.7
 
         # Here we're testing the 'Custom' template option (i.e. a local config

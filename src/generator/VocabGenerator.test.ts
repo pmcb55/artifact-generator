@@ -887,7 +887,7 @@ describe("Vocab generator unit tests", () => {
         owlOntologyDatasetWithNoAuthor,
       );
 
-      expect(result.authorSet.has("@inrupt/artifact-generator-js"));
+      expect(result.authorSet.has("@pmcb55/artifact-generator-js"));
     });
   });
 });

@@ -373,7 +373,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         nameAndPrefixOverride: "dummy-test",
         namespaceIriOverride: argnamespaceIriOverride,
         ignoreNonVocabTerms: true,
@@ -401,7 +401,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: [absolutePath],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
       });
       expect(generatorConfiguration.configuration.vocabList).toEqual([
         {
@@ -415,7 +415,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         npmRegistry: "http://my.registry.ninja",
       });
 

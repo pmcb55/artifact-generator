@@ -122,7 +122,7 @@ available configuration options.
 ##
 # Name of the generated artifact.
 artifactName: generated-vocab-test
-# MANDATORY. Version of the @inrupt/artifact-generator with which this YAML file is compatible
+# MANDATORY. Version of the @pmcb55/artifact-generator with which this YAML file is compatible
 artifactGeneratorVersion: 0.2.0
 
 ##
@@ -217,7 +217,7 @@ artifactToGenerate:
       # Gradle and Maven), and how each of these packaging tools may generate more than one file.
       - packagingTool: npm 
         # This is an NPM-specific option, used in the generated package.json
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates: 
           - templateInternal: solidCommonVocabDependent/javascript/package.hbs
             fileName: package.json
@@ -254,7 +254,7 @@ vocabList:
     # custom information to a vocabulary you don't have control over (e.g.,
     # adding translations for existing labels or comments, or overriding
     # existing values, or adding completely new terms, etc.). For an example,
-    # see https://github.com/inrupt/artifact-generator/blob/develop/test/resources/vocab/schema-inrupt-ext.ttl.
+    # see https://github.com/pmcb55/artifact-generator/blob/develop/test/resources/vocab/schema-inrupt-ext.ttl.
     termSelectionResource: ../test/resources/vocab/schema-inrupt-ext.ttl
 ```
 

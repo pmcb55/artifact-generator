@@ -95,7 +95,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         bundleName: "VocabCommon"
 
         typescriptVersion: "^4.1.3"

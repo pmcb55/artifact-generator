@@ -418,7 +418,7 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
       clearOutputDirectory: true,
       outputDirectory: "./test/Generated/GENERATE_SOURCE/CUSTOM",
       artifactVersion: "1.0.0",
-      moduleNamePrefix: "@inrupt/generated-custom-vocab-",
+      moduleNamePrefix: "@pmcb55/generated-custom-vocab-",
       npmRegistry: NPM_REGISTRY,
       runWidoco: false,
       runNpmInstall: RUN_NPM_INSTALL,

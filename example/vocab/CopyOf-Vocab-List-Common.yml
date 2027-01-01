@@ -67,7 +67,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         typescriptVersion: "^4.1.3"
 
         rdfjsImplVersion: "^1.1.0"

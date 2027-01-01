@@ -1,5 +1,5 @@
 {
-  "name": "@inrupt/generated-vocab-common-TEST",
+  "name": "@pmcb55/generated-vocab-common-TEST",
   "version": "10.11.12",
   "description": "Bundle of vocabularies that includes the following:\n\n - schema_inrupt_ext: Extension to Schema.org terms providing multilingual alternative names and translations for comments (e.g. for use directly as labels or tool-tips in user interfaces or error messages)",
   "main": "index.js",
@@ -9,8 +9,8 @@
     "prod": "webpack --config ./config/webpack.prod.config.js"
   },
   "author": {
-    "name": "@inrupt/artifact-generator",
-    "url": "https://github.com/inrupt/artifact-generator"
+    "name": "@pmcb55/artifact-generator",
+    "url": "https://github.com/pmcb55/artifact-generator"
   },
   "contributors": [
     {"name": "Jarlath Holleran"}

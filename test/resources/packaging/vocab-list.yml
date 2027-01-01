@@ -51,7 +51,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         publish:
           - key: "local"
             command: "npm publish --registry http://localhost:4873/"

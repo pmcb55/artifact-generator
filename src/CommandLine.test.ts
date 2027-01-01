@@ -12,7 +12,7 @@ import { CommandLine } from "./CommandLine.js";
 const mockedExecSync = jest.mocked(childProcess.execSync) as jest.Mock;
 
 const defaultInputs = {
-  artifactName: "@inrupt/generator-vocab-schema-ext",
+  artifactName: "@pmcb55/generator-vocab-schema-ext",
   authorSet: new Set(["lit@inrupt.com"]),
   npmRegistry: "http://localhost:4873/",
 };

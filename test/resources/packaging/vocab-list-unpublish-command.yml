@@ -20,7 +20,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         publish:
           - key: "local"
             command: "npm unpublish --want-to-fail-regardless-so-make-sure-command-is-nonsense!"

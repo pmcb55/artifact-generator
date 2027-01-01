@@ -22,6 +22,6 @@ jobs:
         npm publish
         echo "Packages published. To install, run:"
         echo ""
-        echo "    npm install @inrupt/artifact-generator"
+        echo "    npm install @pmcb55/artifact-generator"
       env:
         NODE_AUTH_TOKEN: ${{ secrets.INRUPT_NPM_TOKEN }}

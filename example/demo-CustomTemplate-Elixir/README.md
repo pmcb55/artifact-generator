@@ -10,7 +10,7 @@ uses Maven, or `package.json` for packaging JavaScript or TypeScript using
 
 - Run:
   ```
-  npx @inrupt/artifact-generator generate --vocabListFile ./custom-template-elixir.yml --force
+  npx @pmcb55/artifact-generator generate --vocabListFile ./custom-template-elixir.yml --force
   ```
 - ...you should see a collection of generated source-code artifacts in:
   `./Generated/SourceCodeArtifacts/`, including:
@@ -55,7 +55,7 @@ Now, all we need to do is to tell the Artifact Generator to execute in
 `generate` mode, and tell it our YAML filename.
 
 ```
-npx @inrupt/artifact-generator generate --vocabListFile ./custom-template-elixir.yml
+npx @pmcb55/artifact-generator generate --vocabListFile ./custom-template-elixir.yml
 ```
 
 **Note:**: We could also provide the `--force` option here if we wished to force

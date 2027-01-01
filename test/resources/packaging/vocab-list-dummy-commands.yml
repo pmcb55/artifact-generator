@@ -47,7 +47,7 @@ artifactToGenerate:
     artifactNamePrefix: test-prefix-
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt-test/"
+    npmModuleScope: "@pmcb55-test/"
     artifactDirectoryName: JavaScript
     sourceFileExtension: js
 
@@ -57,7 +57,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         ##
         # To prevent the tests from relying on external tools, we just create a file to verify that the command is properly run
         ##

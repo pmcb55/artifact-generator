@@ -55,7 +55,7 @@ artifactToGenerate:
     artifactNameSuffix: ""
 
     gitRepository: git@github.com:inrupt/generated-vocab-common-js.git
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
 
     rdfjsImplVersion: "^1.1.0"
     solidCommonVocabVersion: "^1.4.0"
