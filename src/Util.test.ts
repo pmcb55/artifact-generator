@@ -98,8 +98,6 @@ describe("CURIE function", () => {
   });
 
   it("should return curie'd IRI", () => {
-    expect(curie(`${LIT_BEST_PRACTICE_NAMESPACE}test`)).toEqual(
-      "inrupt_bp:test",
-    );
+    expect(curie(`${LIT_BEST_PRACTICE_NAMESPACE}test`)).toEqual("lit_bp:test");
   });
 });
