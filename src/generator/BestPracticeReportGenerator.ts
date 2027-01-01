@@ -1,7 +1,7 @@
 import debug from "debug";
 import { curie } from "../Util.js";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { INRUPT_BEST_PRACTICE_NAMESPACE } from "../CommonTerms.js";
+import { LIT_BEST_PRACTICE_NAMESPACE } from "../CommonTerms.js";
 
 type IsDefinedByEntry = { isDefinedBy: string };
 
@@ -121,7 +121,7 @@ export class BestPracticeReportGenerator {
   static complianceBp_namespaceIriProvidedExplicitly(vocabInfo, reportSoFar) {
     // Previously used but currently commented out:
     // const languages = ["en"];
-    // const bestPractice = `${INRUPT_BEST_PRACTICE_NAMESPACE}namespace_oneIriProvidedExplicitly`;
+    // const bestPractice = `${LIT_BEST_PRACTICE_NAMESPACE}namespace_oneIriProvidedExplicitly`;
 
     // languages.forEach((language) => {
     //   const message = term(bestPractice).messageParam([vocabInfo.vocabularyIri], language);

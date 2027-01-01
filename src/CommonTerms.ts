@@ -121,7 +121,7 @@ export const ARTIFACT_GENERATOR = {
   ConstantIri: rdf.namedNode(`${ARTIFACT_GENERATOR_NAMESPACE}ConstantIri`),
 };
 
-export const INRUPT_BEST_PRACTICE_NAMESPACE =
+export const LIT_BEST_PRACTICE_NAMESPACE =
   "https://w3id.org/inrupt/vocab/bestPractice/";
 export const INRUPT_BEST_PRACTICE = {};
-export const INRUPT_BEST_PRACTICE_NAMESPACE_PREFIX = "inrupt_bp";
+export const LIT_BEST_PRACTICE_NAMESPACE_PREFIX = "inrupt_bp";
