@@ -11,7 +11,7 @@
  *  - Constant IRIs: [0]
  *  - Constant strings: [0]
  *
- * Inrupt extension to Schema.org terms.
+ * LIT extension to Schema.org terms.
  *
  * Namespace IRI: [https://schema.org/]
  */
@@ -24,7 +24,7 @@ import org.eclipse.rdf4j.model.impl.SimpleNamespace;
 import org.eclipse.rdf4j.model.impl.SimpleValueFactory;
 
 /**
- * Inrupt extension to Schema.org terms.
+ * LIT extension to Schema.org terms.
  *
  * Namespace IRI: [https://schema.org/]
  */

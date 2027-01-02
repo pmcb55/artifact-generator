@@ -661,7 +661,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          '"description": "Bundle of [1] vocabulary that bundles the following:\\n\\n - schema_lit_ext: Inrupt extension to Schema.org terms.',
+          '"description": "Bundle of [1] vocabulary that bundles the following:\\n\\n - schema_lit_ext: LIT extension to Schema.org terms.',
         ),
       );
     });
@@ -693,7 +693,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          "schema_lit_ext: Inrupt extension to Schema.org terms.",
+          "schema_lit_ext: LIT extension to Schema.org terms.",
         ),
       );
     });

@@ -11,7 +11,7 @@
  *  - Constant IRIs: [0]
  *  - Constant strings: [0]
  *
- * Inrupt extension to Schema.org terms.
+ * LIT extension to Schema.org terms.
  *
  * Namespace IRI: [https://schema.org/]
  */
@@ -27,7 +27,7 @@ import org.solid.common.vocab.VocabTerm;
 import com.inrupt.solid.common.vocab.VocabTermImpl;
 
 /**
- * Inrupt extension to Schema.org terms.
+ * LIT extension to Schema.org terms.
  *
  * Namespace IRI: [https://schema.org/]
  */
