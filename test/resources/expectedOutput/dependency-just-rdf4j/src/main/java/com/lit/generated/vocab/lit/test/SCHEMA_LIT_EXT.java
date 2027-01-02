@@ -15,7 +15,7 @@
  *
  * Namespace IRI: [https://schema.org/]
  */
-package com.inrupt.generated.vocab.lit.test;
+package com.lit.generated.vocab.lit.test;
 
 import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.Namespace;

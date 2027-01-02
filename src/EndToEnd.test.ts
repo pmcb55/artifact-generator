@@ -208,12 +208,12 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJava}/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_LIT_EXT.java`,
+          `${outputDirectoryJava}/src/main/java/com/lit/generated/vocab/lit/test/SCHEMA_LIT_EXT.java`,
         )
         .toString();
       const expected = fs
         .readFileSync(
-          "test/resources/expectedOutput/dependency-just-rdf4j/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_LIT_EXT.java",
+          "test/resources/expectedOutput/dependency-just-rdf4j/src/main/java/com/lit/generated/vocab/lit/test/SCHEMA_LIT_EXT.java",
         )
         .toString();
       expect(output.substring(output.indexOf(" */"))).toBe(
