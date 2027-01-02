@@ -759,9 +759,7 @@ describe("End-to-end tests", () => {
       await artifactGenerator.generate();
 
       const outputSchemaExtension = fs
-        .readFileSync(
-          `${outputDirectoryJS}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
-        )
+        .readFileSync(`${outputDirectoryJS}/GeneratedVocab/SCHEMA_LIT_EXT.js`)
         .toString();
 
       expect(outputSchemaExtension).toEqual(
