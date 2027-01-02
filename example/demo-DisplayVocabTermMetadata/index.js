@@ -5,10 +5,10 @@ const { PET_ROCK } = require("my-generated-vocab-bundle");
 const { TIME } = require("my-generated-vocab-bundle");
 // Pull in our cherry-picked terms from Schema.org that have translations into
 // multiple languages.
-const { SCHEMA_INRUPT } = require("my-generated-vocab-bundle");
+const { SCHEMA_LIT } = require("my-generated-vocab-bundle");
 
-const logQ = msg => console.log(`Question: ${msg}`);
-const logA = msg => console.log(`Answer: ${msg}`);
+const logQ = (msg) => console.log(`Question: ${msg}`);
+const logA = (msg) => console.log(`Answer: ${msg}`);
 const logSpacer = () => console.log();
 
 /**************************************************
@@ -19,26 +19,26 @@ logQ(`What is a Pet Rock?`);
 logA(`(Our 'Pet Rock' vocabulary describes it as):`);
 logA(`  ${PET_ROCK.PetRock.comment}`);
 logA(
-  `(This vocab identifies what it means by a 'Pet Rock' using the IRI: ${PET_ROCK.PetRock})`
+  `(This vocab identifies what it means by a 'Pet Rock' using the IRI: ${PET_ROCK.PetRock})`,
 );
 
 logSpacer();
 logQ(
-  `What is meant by a Pet Rock's 'shininess' (in Spanish, if you can, please)?`
+  `What is meant by a Pet Rock's 'shininess' (in Spanish, if you can, please)?`,
 );
 logA(
-  `(Well, our vocab tells us that a Pet Rock's 'shininess', in Spanish, is):`
+  `(Well, our vocab tells us that a Pet Rock's 'shininess', in Spanish, is):`,
 );
 logA(`  ${PET_ROCK.shininess.asLanguage("es").comment}`);
 logA(`(In English, that would be):`);
 logA(`  ${PET_ROCK.shininess.comment}`);
 logA(
-  `(Our vocab gives the property 'shiniess' the globally unique, de-reference-able identifier: ${PET_ROCK.shininess})`
+  `(Our vocab gives the property 'shiniess' the globally unique, de-reference-able identifier: ${PET_ROCK.shininess})`,
 );
 
 logSpacer();
 logA(
-  `(By the way, our vocab also thinks we might also wish to 'see also' these related links):`
+  `(By the way, our vocab also thinks we might also wish to 'see also' these related links):`,
 );
 const valueSet = PET_ROCK.shininess.seeAlso.values();
 for (const val of valueSet) {
@@ -58,25 +58,24 @@ logA(`  ${TIME.TimeZone.asLanguage("es").comment}`);
 logSpacer();
 logQ(`What does Schema.org mean by a 'Person' (but in Italian please)?`);
 logA(
-  `(Well, Schema.org only provides English descriptions, but our Inrupt extension conveniently tells us):`
+  `(Well, Schema.org only provides English descriptions, but our LIT extension conveniently tells us):`,
 );
-logA(`  ${SCHEMA_INRUPT.Person.asLanguage("it").comment}`);
+logA(`  ${SCHEMA_LIT.Person.asLanguage("it").comment}`);
 logA(`(In English, that would be):`);
-logA(`  ${SCHEMA_INRUPT.Person.comment}`);
+logA(`  ${SCHEMA_LIT.Person.comment}`);
 
 logSpacer();
 logQ(`Do you know what Schema.org means by a 'Person' in Slovak...?`);
 logA(
-  `(Well no, Inrupt doesn't yet provide Slovak translations, but we'll seamlessly fallback to English):`
+  `(Well no, the LIT doesn't yet provide Slovak translations, but we'll seamlessly fallback to English):`,
 );
-logA(`  ${SCHEMA_INRUPT.Person.asLanguage("sk").comment}`);
+logA(`  ${SCHEMA_LIT.Person.asLanguage("sk").comment}`);
 
 logSpacer();
 logQ(`Is the term 'Person' in Schema.org a Class or Property...?`);
-logA(`  Is it a Class: [${SCHEMA_INRUPT.Person.isRdfClass}]`);
-logA(`  Is it a Property: [${SCHEMA_INRUPT.Person.isRdfProperty}]`);
-SCHEMA_INRUPT.Person.type.forEach((elem) => logA(`  Types: [${elem.value}]`));
-
+logA(`  Is it a Class: [${SCHEMA_LIT.Person.isRdfClass}]`);
+logA(`  Is it a Property: [${SCHEMA_LIT.Person.isRdfProperty}]`);
+SCHEMA_LIT.Person.type.forEach((elem) => logA(`  Types: [${elem.value}]`));
 
 logSpacer();
 logQ(`Is the term 'shininess' in PetRock a Class or Property...?`);

@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     artifactDirectoryName: JavaScript
     sourceFileExtension: js
 
@@ -19,7 +19,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates:
           - templateInternal: stringLiteral/javascript/package.hbs
             fileName: package.json
@@ -30,7 +30,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex.
     inputResources:
       - ../vocab/schema-snippet.ttl
-    termSelectionResource: ../vocab/schema-inrupt-ext.ttl
+    termSelectionResource: ../vocab/schema-lit-ext.ttl
     # This is needed because Schema.org doesn't provide explicit vocab
     # metadata.
     namespaceIriOverride: https://schema.org/

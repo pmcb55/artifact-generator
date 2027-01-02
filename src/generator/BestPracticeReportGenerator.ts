@@ -1,7 +1,6 @@
 import debug from "debug";
 import { curie } from "../Util.js";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { INRUPT_BEST_PRACTICE_NAMESPACE } from "../CommonTerms.js";
+import { LIT_BEST_PRACTICE_NAMESPACE } from "../CommonTerms.js";
 
 type IsDefinedByEntry = { isDefinedBy: string };
 
@@ -55,13 +54,13 @@ export class BestPracticeReportGenerator {
     reportSoFar.bestPractices = [
       {
         iri: curie(
-          `https://w3id.org/inrupt/vocab/bestPractice/namespace_IriProvidedExplicitly`,
+          `${LIT_BEST_PRACTICE_NAMESPACE}namespace_IriProvidedExplicitly`,
         ),
         result: "PASS - namespace IRI provided explicitly.",
         subResults: [
           {
             iri: curie(
-              `https://w3id.org/inrupt/vocab/bestPractice/namespace_IriProvidedExplicitly_definedUsingVann`,
+              `${LIT_BEST_PRACTICE_NAMESPACE}namespace_IriProvidedExplicitly_definedUsingVann`,
             ),
             result: `Detail - namespace IRI provided via VANN:preferredNamespaceUri.`,
           },
@@ -69,19 +68,19 @@ export class BestPracticeReportGenerator {
       },
       {
         iri: curie(
-          `https://w3id.org/inrupt/vocab/bestPractice/namespace_PrefixProvidedExplicitly`,
+          `${LIT_BEST_PRACTICE_NAMESPACE}namespace_PrefixProvidedExplicitly`,
         ),
         result: "PASS - namespace prefix provided explicitly.",
         subResults: [
           {
             iri: curie(
-              `https://w3id.org/inrupt/vocab/bestPractice/namespace_PrefixProvidedExplicitly_definedUsingShacl`,
+              `${LIT_BEST_PRACTICE_NAMESPACE}namespace_PrefixProvidedExplicitly_definedUsingShacl`,
             ),
             result: `Detail - namespace prefix provided via SHACL:declare.`,
           },
           {
             iri: curie(
-              `https://w3id.org/inrupt/vocab/bestPractice/namespace_PrefixProvidedExplicitly_definedUsingShacl_multipleValues`,
+              `${LIT_BEST_PRACTICE_NAMESPACE}namespace_PrefixProvidedExplicitly_definedUsingShacl_multipleValues`,
             ),
             result: `Detail - multiple namespace prefixes provided via SHACL:declare and SHACL:prefix values of [XXX,YYY].`,
           },
@@ -89,7 +88,7 @@ export class BestPracticeReportGenerator {
       },
       {
         iri: curie(
-          `https://w3id.org/inrupt/vocab/bestPractice/namespace_IriDifferentFromVocabularyIri`,
+          `${LIT_BEST_PRACTICE_NAMESPACE}namespace_IriDifferentFromVocabularyIri`,
         ),
         result: "FAIL - Namespace IRI different from vocabulary IRI.",
       },
@@ -121,7 +120,7 @@ export class BestPracticeReportGenerator {
   static complianceBp_namespaceIriProvidedExplicitly(vocabInfo, reportSoFar) {
     // Previously used but currently commented out:
     // const languages = ["en"];
-    // const bestPractice = `${INRUPT_BEST_PRACTICE_NAMESPACE}namespace_oneIriProvidedExplicitly`;
+    // const bestPractice = `${LIT_BEST_PRACTICE_NAMESPACE}namespace_oneIriProvidedExplicitly`;
 
     // languages.forEach((language) => {
     //   const message = term(bestPractice).messageParam([vocabInfo.vocabularyIri], language);

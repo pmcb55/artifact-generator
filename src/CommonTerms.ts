@@ -113,7 +113,7 @@ export const SCHEMA_DOT_ORG = {
 };
 
 const ARTIFACT_GENERATOR_NAMESPACE =
-  "https://inrupt.com/vocab/tool/artifact_generator/";
+  "https://w3id.org/lit/vocab/artifact_generator/";
 export const ARTIFACT_GENERATOR = {
   ConstantString: rdf.namedNode(
     `${ARTIFACT_GENERATOR_NAMESPACE}ConstantString`,
@@ -121,7 +121,6 @@ export const ARTIFACT_GENERATOR = {
   ConstantIri: rdf.namedNode(`${ARTIFACT_GENERATOR_NAMESPACE}ConstantIri`),
 };
 
-export const INRUPT_BEST_PRACTICE_NAMESPACE =
-  "https://w3id.org/inrupt/vocab/bestPractice/";
-export const INRUPT_BEST_PRACTICE = {};
-export const INRUPT_BEST_PRACTICE_NAMESPACE_PREFIX = "inrupt_bp";
+export const LIT_BEST_PRACTICE_NAMESPACE =
+  "https://w3id.org/lit/vocab/bestPractice/";
+export const LIT_BEST_PRACTICE_NAMESPACE_PREFIX = "lit_bp";

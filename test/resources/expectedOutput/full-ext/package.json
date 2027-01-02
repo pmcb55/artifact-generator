@@ -1,16 +1,16 @@
 {
-  "name": "@inrupt/generated-vocab-schema-inrupt-ext",
+  "name": "@pmcb55/generated-vocab-schema-lit-ext",
   "version": "1.0.0",
-  "description": "Bundle of [1] vocabulary that bundles the following:\n\n - schema_inrupt_ext: Inrupt extension to Schema.org terms.",
+  "description": "Bundle of [1] vocabulary that bundles the following:\n\n - schema_lit_ext: LIT extension to Schema.org terms.",
   "sideEffects": false,
   "main": "index.js",
   "module": "wrapper.js",
   "author": {
-    "name": "@inrupt/artifact-generator",
-    "url": "https://github.com/inrupt/artifact-generator"
+    "name": "@pmcb55/artifact-generator",
+    "url": "https://github.com/pmcb55/artifact-generator"
   },
   "contributors": [
-    {"name": "https://inrupt.com/profile/card/#us"}
+    {"name": "https://pmcb.me"}
   ],
   "license": "MIT"
 }

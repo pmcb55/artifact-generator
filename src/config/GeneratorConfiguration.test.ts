@@ -14,7 +14,7 @@ const EXPECTED_VOCAB_LIST_FROM_YAML = [
     descriptionFallback:
       "Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex",
     inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-    termSelectionResource: "test/resources/vocab/schema-inrupt-ext.ttl",
+    termSelectionResource: "test/resources/vocab/schema-lit-ext.ttl",
   },
   {
     descriptionFallback: "Some dummy online vocabulary",
@@ -34,7 +34,7 @@ artifactGeneratorVersion: ${packageDotJson.version}
 artifactToGenerate:
   - programmingLanguage: Java
     artifactVersion: 3.2.1-SNAPSHOT
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     solidCommonVocabVersion: "0.1.0-SNAPSHOT"
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs
@@ -44,7 +44,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ./schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext.ttl
+    termSelectionResource: schema-lit-ext.ttl
 `;
 
 describe("Generator configuration", () => {
@@ -373,7 +373,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         nameAndPrefixOverride: "dummy-test",
         namespaceIriOverride: argnamespaceIriOverride,
         ignoreNonVocabTerms: true,
@@ -401,7 +401,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: [absolutePath],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
       });
       expect(generatorConfiguration.configuration.vocabList).toEqual([
         {
@@ -415,7 +415,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         npmRegistry: "http://my.registry.ninja",
       });
 
@@ -467,7 +467,7 @@ describe("Generator configuration", () => {
         "test",
         "resources",
         "vocab",
-        "schema-inrupt-ext.ttl",
+        "schema-lit-ext.ttl",
       );
 
       const timeTermSelectionChanged = fs.statSync(

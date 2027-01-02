@@ -57,7 +57,7 @@ const ConfigCommonRdfNoExtensions = {
   npmRegistry: NPM_REGISTRY,
   runNpmInstall: RUN_NPM_INSTALL,
   supportBundling: SUPPORT_BUNDLING,
-  // This configuration is only a subset (i.e., no Inrupt extensions), so
+  // This configuration is only a subset (i.e., no LIT extensions), so
   // because it's not the most comprehensive test, don't bother testing the
   // publication process for the generated artifacts.
   // publish: PUBLISH_TO_REPO_LIST,
@@ -76,8 +76,8 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
     await generateVocabArtifact(ConfigCommonRdf);
   }, 600000);
 
-  // it("Common RDF vocabs (with no Inrupt extensions)", async () => {
-  it.skip("Common RDF vocabs (with no Inrupt extensions)", async () => {
+  // it("Common RDF vocabs (with no LIT extensions)", async () => {
+  it.skip("Common RDF vocabs (with no LIT extensions)", async () => {
     await generateVocabArtifact(ConfigCommonRdfNoExtensions);
   }, 600000);
 
@@ -346,10 +346,6 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
       // inputResources: ["http://www.w3.org/2006/time#"],
       // nameAndPrefixOverride: "time",
 
-      // inputResources: [
-      //   "/home/pmcb55/Work/Projects/LIT/solid-common-vocab-rdf/common-rdf/CopyOfVocab/inrupt-void.ttl",
-      // ],
-      //
       // inputResources: ["https://www.w3.org/ns/sparql-service-description#"],
       // nameAndPrefixOverride: "sd",
       //
@@ -379,7 +375,7 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
       inputResources: [
         "https://schema.org/version/latest/schemaorg-current-https.ttl",
       ],
-      // termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+      // termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
       descriptionFallback: "Needs a description...",
       nameAndPrefixOverride: "schema",
       namespaceIriOverride: "https://schema.org/",
@@ -418,7 +414,7 @@ describe("Suite for generating common vocabularies (marked as [skip] to prevent 
       clearOutputDirectory: true,
       outputDirectory: "./test/Generated/GENERATE_SOURCE/CUSTOM",
       artifactVersion: "1.0.0",
-      moduleNamePrefix: "@inrupt/generated-custom-vocab-",
+      moduleNamePrefix: "@pmcb55/generated-custom-vocab-",
       npmRegistry: NPM_REGISTRY,
       runWidoco: false,
       runNpmInstall: RUN_NPM_INSTALL,

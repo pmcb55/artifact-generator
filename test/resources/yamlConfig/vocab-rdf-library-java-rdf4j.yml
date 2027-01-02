@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.generated.vocab.lit.test
+    javaPackageName: com.lit.generated.vocab.lit.test
     artifactDirectoryName: Java
     sourceFileExtension: java
 
@@ -29,7 +29,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         publish:
           - key: "localMaven"
@@ -41,10 +41,10 @@ artifactToGenerate:
             fileName: pom.xml
 
 vocabList:
-  - descriptionFallback: Snippet of Schema.org with Inrupt extensions...
+  - descriptionFallback: Snippet of Schema.org with LIT extensions...
     inputResources:
       - ../vocab/schema-snippet.ttl
-    termSelectionResource: ../vocab/schema-inrupt-ext.ttl
+    termSelectionResource: ../vocab/schema-lit-ext.ttl
     # This is needed because Schema.org doesn't provide explicit vocab
     # metadata.
     namespaceIriOverride: https://schema.org/

@@ -58,7 +58,7 @@ artifactToGenerate:
     # Just showing an examples of a publishing mechanism (Maven in this case):
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt
+        groupId: com.lit
         publish:
           - key: "mavenLocal"
             command: "mvn --version && mvn install"
@@ -73,10 +73,10 @@ artifactToGenerate:
         repository:
           - type: repository
             id: cloudsmith-staging
-            url: https://maven.cloudsmith.io/inrupt/sdk-staging/
+            url: https://maven.cloudsmith.io/lit/sdk-staging/
           - type: snapshotRepository
             id: cloudsmith-development
-            url: https://maven.cloudsmith.io/inrupt/sdk-development/
+            url: https://maven.cloudsmith.io/lit/sdk-development/
 
 
   # This is the configuration of the DEFAULT TypeScript artifact - i.e., where
@@ -95,7 +95,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         bundleName: "VocabCommon"
 
         typescriptVersion: "^4.1.3"

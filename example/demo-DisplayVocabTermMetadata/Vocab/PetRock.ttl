@@ -6,17 +6,17 @@ prefix sh:      <http://www.w3.org/ns/shacl#>
 prefix dcterms: <http://purl.org/dc/terms/>
 prefix dalicc:  <http://dalicc.net/licenselibrary/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix pet_rock:   <https://namespace.inrupt.com/vocab/demo/PetRock/>
+prefix pet_rock:   <https://w3id.org/lit/vocab/demo/PetRock/>
 
 #
 # Describe our vocabulary - i.e., an English description, its version, who created it, its
 # suggested prefix, its license, etc.
 #
-pet_rock: a owl:Ontology, inrupt_gen:Ontology ;
+pet_rock: a owl:Ontology, lit_gen:Ontology ;
     owl:versionInfo "0.0.1" ;
-    owl:versionIRI <https://namespace.inrupt.com/vocab/demo/PetRock/0.0.1> ;
+    owl:versionIRI <https://w3id.org/lit/vocab/demo/PetRock/0.0.1> ;
     dcterms:creator "Pat McBennett" ;
     dcterms:date "2019/07/28" ;
     dcterms:title "Pet Rock vocabulary"@en ;
@@ -27,7 +27,7 @@ pet_rock: a owl:Ontology, inrupt_gen:Ontology ;
 
 pet_rock:_PrefixDeclaration_pet_rock a sh:PrefixDeclaration ;
     sh:prefix "pet_rock" ;
-    sh:namespace "https://namespace.inrupt.com/vocab/demo/PetRock/"^^xsd:anyURI .
+    sh:namespace "https://w3id.org/lit/vocab/demo/PetRock/"^^xsd:anyURI .
 
 pet_rock:PetRock a rdfs:Class ;
     rdfs:isDefinedBy pet_rock: ;

@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     rdflibVersion: "^99.999.9999"
     artifactDirectoryName: JavaScript
 
@@ -28,7 +28,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates:
           - templateInternal: rdfLibraryDependent/javascript/rdflib/package.hbs
             fileName: package.json
@@ -39,5 +39,5 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ../vocab/schema-snippet.ttl
-    termSelectionResource: ../vocab/schema-inrupt-ext.ttl
+    termSelectionResource: ../vocab/schema-lit-ext.ttl
     namespaceIriOverride: https://schema.org/

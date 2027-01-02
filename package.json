@@ -1,5 +1,5 @@
 {
-  "name": "@inrupt/artifact-generator",
+  "name": "@pmcb55/artifact-generator",
   "version": "4.0.0",
   "description": "A generator for building artifacts (e.g. Java JARs, NPM modules, etc.) from RDF vocabularies.",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
     "typecheck": "tsc --noEmit",
     "preversion": "npm test"
   },
-  "author": "Inrupt, Inc.",
+  "author": "https://pmcb.me",
   "contributors": [
     "Jarlath Holleran (https://github.com/jholleran)",
     "Pat McBennett (https://github.com/pmcb55)",
@@ -30,7 +30,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/inrupt/artifact-generator.git"
+    "url": "git+ssh://git@github.com/pmcb55/artifact-generator.git"
   },
   "license": "MIT",
   "preferGlobal": true,
@@ -127,9 +127,9 @@
     ]
   },
   "bugs": {
-    "url": "https://github.com/inrupt/artifact-generator/issues"
+    "url": "https://github.com/pmcb55/artifact-generator/issues"
   },
-  "homepage": "https://github.com/inrupt/artifact-generator#readme",
+  "homepage": "https://github.com/pmcb55/artifact-generator#readme",
   "directories": {
     "test": "test"
   },

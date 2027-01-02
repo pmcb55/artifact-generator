@@ -423,7 +423,7 @@ export class GeneratorConfiguration {
     }
     if (config.artifactGeneratorVersion !== packageDotJson.version) {
       _debug(
-        `You are running version [${packageDotJson.version}] of the Artifact Generator, but reading a configuration file validated for version [${config.artifactGeneratorVersion}]. Please check https://github.com/inrupt/artifact-generator/releases to verify compatibility.`,
+        `You are running version [${packageDotJson.version}] of the Artifact Generator, but reading a configuration file validated for version [${config.artifactGeneratorVersion}]. Please check https://github.com/pmcb55/artifact-generator/releases to verify compatibility.`,
       );
     }
 

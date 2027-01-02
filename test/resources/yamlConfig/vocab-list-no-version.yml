@@ -14,7 +14,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     solidCommonVocabVersion: "0.1.0-SNAPSHOT"
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs
@@ -24,7 +24,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ./schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext.ttl
+    termSelectionResource: schema-lit-ext.ttl
     # This is needed because Schema.org doesn't provide explicit vocab
     # metadata.
     namespaceIriOverride: https://schema.org/

@@ -20,7 +20,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         ##
         # To prevent the tests from relying on external tools, we just create a file to verify that the command is properly run
         ##
@@ -47,4 +47,4 @@ vocabList:
     termSelectionResource: ./static-first-extension.ttl
     # Because both inputs define their own (and different) vocabulary IRIs, we
     # need to stipulate which one to use for the combined output vocab...
-    vocabularyIriOverride: https://inrupt.com/vocab/static-test-1/
+    vocabularyIriOverride: https://w3id.org/lit/vocab/static-test-1/

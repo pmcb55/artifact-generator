@@ -285,7 +285,7 @@ export class Resource {
           // started to fail with a "403: Forbidden" error. Investigating with
           // Postman showed that this was due to missing the 'User-Agent' HTTP
           // header, so including one now.
-          "User-Agent": "Inrupt Artifact Generator",
+          "User-Agent": "LIT Artifact Generator",
         },
         formats,
       })

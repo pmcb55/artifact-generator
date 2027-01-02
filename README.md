@@ -75,7 +75,7 @@ to run the Artifact Generator easily from any directory on your local machine,
 you can do so by running:
 
 ```bash
-npm -g install @inrupt/artifact-generator
+npm -g install @pmcb55/artifact-generator
 ```
 
 Check that the installation completed successfully:
@@ -92,8 +92,8 @@ directory:
 
 ```bash
 npm init
-npm install @inrupt/artifact-generator
-node node_modules/@inrupt/artifact-generator/index.js --version
+npm install @pmcb55/artifact-generator
+node node_modules/@pmcb55/artifact-generator/index.js --version
 ```
 
 ### 3. Clone the GitHub repository
@@ -102,7 +102,7 @@ If you wish to clone, build and run the Artifact Generator instead of installing
 it as a pre-built module, then follow these steps:
 
 ```bash
-git clone git@github.com:inrupt/artifact-generator.git
+git clone git@github.com:pmcb55/artifact-generator.git
 cd artifact-generator
 npm install
 ```
@@ -130,7 +130,7 @@ If you just want to try out the Artifact Generator, or don't like installing
 packages, then you can run it very easily using `npx`:
 
 ```bash
-npm_config_registry=https://npm.pkg.github.com/ npx @inrupt/artifact-generator --version
+npm_config_registry=https://npm.pkg.github.com/ npx @pmcb55/artifact-generator --version
 ```
 
 ## Create a Node.js artifact
@@ -184,7 +184,7 @@ generated:
   "private": true,
   "dependencies": {
     "mock-local-storage": "^1.1.8",
-    "@inrupt/generated-vocab-pet-rock": "file:Generated/SourceCodeArtifacts/JavaScript"
+    "@pmcb55/generated-vocab-pet-rock": "file:Generated/SourceCodeArtifacts/JavaScript"
   }
 }
 ```
@@ -193,7 +193,7 @@ generated:
 
 ```javascript
 require('mock-local-storage');
-const { PET_ROCK } = require('@inrupt/generated-vocab-pet-rock');
+const { PET_ROCK } = require('@pmcb55/generated-vocab-pet-rock');
 
 console.log(`What is Pet Rock 'shininess'?\n`);
 
@@ -251,7 +251,7 @@ within it)...
 
 ```
 My Pet Rock shininess is defined as: "How wonderfully shiny a rock is."
-in vocab [https://team.inrupt.net/public/vocab/PetRock.ttl#].
+in vocab [https://w3id.org/lit/vocab/demo/PetRock/].
 ```
 
 ## There's more!

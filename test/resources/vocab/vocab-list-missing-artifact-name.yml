@@ -12,7 +12,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     solidCommonVocabVersion: "0.1.0-SNAPSHOT"
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs
@@ -25,7 +25,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         packagingTemplates:
           - templateInternal: solidCommonVocabDependent/java/rdf4j/pom.hbs
@@ -36,7 +36,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     artifactDirectoryName: JavaScript
     sourceFileExtension: js
 
@@ -46,7 +46,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates:
           - templateInternal: solidCommonVocabDependent/javascript/package.hbs
             fileName: package.json
@@ -57,7 +57,7 @@ vocabList:
   - descriptionFallback: Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext-no-author.ttl
+    termSelectionResource: schema-lit-ext-no-author.ttl
   - descriptionFallback: Vocab for testing predicate types...
     nameAndPrefixOverride: override-name
     inputResources:

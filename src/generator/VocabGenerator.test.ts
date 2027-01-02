@@ -860,7 +860,7 @@ describe("Vocab generator unit tests", () => {
       expect(result.authorSet.has("Jarlath Holleran"));
     });
 
-    it("should default to lit-js@inrupt.com if authors in not contained in owl:Ontology terms", async () => {
+    it("should use default author if no authors are contained in owl:Ontology terms", async () => {
       const owlOntologyDatasetWithNoAuthor = datasetFrom([
         rdf.quad(extSubject, RDF.type, OWL.Ontology),
         rdf.quad(extSubject, RDFS.label, rdf.literal("Extension label")),
@@ -887,7 +887,7 @@ describe("Vocab generator unit tests", () => {
         owlOntologyDatasetWithNoAuthor,
       );
 
-      expect(result.authorSet.has("@inrupt/artifact-generator-js"));
+      expect(result.authorSet.has("@pmcb55/artifact-generator-js"));
     });
   });
 });

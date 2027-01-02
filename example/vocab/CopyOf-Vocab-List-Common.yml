@@ -28,7 +28,7 @@ artifactToGenerate:
 
     artifactDirectoryName: Java
     sourceFileExtension: java
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
 
     solidCommonVocabVersion: 0.0.3
     rdf4jVersion: 3.4.2
@@ -36,14 +36,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt
-#        repository:
-#          - type: repository
-#            id: cloudsmith-staging
-#            url: https://maven.cloudsmith.io/inrupt/sdk-staging/
-#          - type: snapshotRepository
-#            id: cloudsmith-development
-#            url: https://maven.cloudsmith.io/inrupt/sdk-development/
+        groupId: com.lit
         publish:
           - key: "mavenLocal"
             command: "mvn --version && mvn install"
@@ -67,7 +60,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         typescriptVersion: "^4.1.3"
 
         rdfjsImplVersion: "^1.1.0"

@@ -38,7 +38,7 @@ describe("Artifact Generator unit tests", () => {
       ).toBe(true);
       expect(
         fs.existsSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         ),
       ).toBe(true);
 
@@ -47,7 +47,7 @@ describe("Artifact Generator unit tests", () => {
         .toString();
       expect(indexOutput).toEqual(
         expect.stringContaining(
-          `module.exports.SCHEMA_INRUPT_EXT = require("./GeneratedVocab/SCHEMA_INRUPT_EXT")`,
+          `module.exports.SCHEMA_LIT_EXT = require("./GeneratedVocab/SCHEMA_LIT_EXT")`,
         ),
       );
 
@@ -56,7 +56,7 @@ describe("Artifact Generator unit tests", () => {
         .toString();
       expect(packageOutput).toEqual(
         expect.stringContaining(
-          '"name": "@inrupt/generated-vocab-common-TEST",',
+          '"name": "@pmcb55/generated-vocab-common-TEST",',
         ),
       );
       expect(packageOutput).toEqual(
@@ -122,7 +122,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         supportBundling: false,
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
@@ -185,7 +185,7 @@ describe("Artifact Generator unit tests", () => {
         rollupCommonjsPluginVersion: "^10.11.12",
         rollupNodeResolveVersion: "^13.14.15",
 
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
       });
@@ -223,7 +223,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
       });
@@ -281,7 +281,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
       });
 
       const artifactGenerator = new ArtifactGenerator(config);
@@ -612,7 +612,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         force: true,
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
@@ -662,7 +662,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         clearOutputDirectory: true,
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
@@ -698,7 +698,6 @@ describe("Artifact Generator unit tests", () => {
       // and dynamic about the commands we run.
       expect(
         fs.existsSync(
-          // `${outputDirectory}/${getArtifactDirectorySourceCode()}/JavaScript/templated-@inrupt-test/test-prefix-generated-vocab-common-TEST@10.11.12`
           `${outputDirectory}/${getArtifactDirectorySourceCode()}/JavaScript/templated---@-file`,
         ),
       ).toBe(true);
