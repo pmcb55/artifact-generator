@@ -177,7 +177,7 @@ See also:
 Generating Custom Convenience Objects
 -------------------------------------
 
-Inrupt also provides an Artifact Generator tool to generate your own
+The LIT also provides an Artifact Generator tool to generate your own
 set of convenience objects. For more information, see
 :doc:`/tutorial/generate-vocabulary-artifacts`.
 

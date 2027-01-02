@@ -27,7 +27,7 @@ artifactToGenerate:
     javaPackageName: "com.example.java.packagename"
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         packagingTemplates:
           - templateInternal: solidCommonVocabDependent/java/rdf4j/pom.hbs

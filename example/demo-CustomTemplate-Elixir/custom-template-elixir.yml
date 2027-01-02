@@ -58,7 +58,7 @@ artifactToGenerate:
     # Just showing an examples of a publishing mechanism (Maven in this case):
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt
+        groupId: com.lit
         publish:
           - key: "mavenLocal"
             command: "mvn --version && mvn install"

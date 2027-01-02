@@ -36,7 +36,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt
+        groupId: com.lit
 #        repository:
 #          - type: repository
 #            id: cloudsmith-staging

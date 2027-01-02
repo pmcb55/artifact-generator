@@ -24,7 +24,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         ##
         # To prevent the tests from relying on external tools, we just create a file to verify that the command is properly run
@@ -38,7 +38,7 @@ artifactToGenerate:
           - templateInternal: solidCommonVocabDependent/java/rdf4j/pom.hbs
             fileName: pom.xml
   #      - packagingTool: gradle
-  #        groupId: com.inrupt.test
+  #        groupId: com.lit.test
   #        packagingFileName: build.gradle
   #        packagingTemplate: gradle.hbs
 

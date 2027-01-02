@@ -24,7 +24,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         publish:
           - key: "local"
@@ -40,7 +40,7 @@ artifactToGenerate:
             id: nexus-snapshots
             url: https://nexus.inrupt.com/repository/maven-snapshots/
   #      - packagingTool: gradle
-  #        groupId: com.inrupt.test
+  #        groupId: com.lit.test
   #        packagingFileName: build.gradle
   #        packagingTemplate: gradle.hbs
 

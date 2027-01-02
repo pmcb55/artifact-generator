@@ -16,7 +16,7 @@ artifactToGenerate:
     sourceFileExtension: java
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         packagingTemplates:
           ##

@@ -195,7 +195,7 @@ artifactToGenerate:
         # As for the 'artifactToGenerate', the 'packaging' objects are passed to the appropriate template. Therefore, 
         # the generator code is agnostic to the variables defined here. For instance, the groupId thereafter is used
         # in the 'pom.hbs' template. 
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         packagingTemplates: 
           # MANDATORY The template(s) instantiated once to generate the target packaging code.
