@@ -2,7 +2,7 @@
 
 This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 5.0.0 2027-01-02
 
 - Allow SHACL Prefix Declarations to be Blank Nodes, and test for missing
   prefix or namespace values.
