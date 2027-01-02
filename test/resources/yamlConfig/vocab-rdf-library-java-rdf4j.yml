@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.generated.vocab.lit.test
+    javaPackageName: com.lit.generated.vocab.lit.test
     artifactDirectoryName: Java
     sourceFileExtension: java
 

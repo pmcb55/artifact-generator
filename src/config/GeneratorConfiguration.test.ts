@@ -34,7 +34,7 @@ artifactGeneratorVersion: ${packageDotJson.version}
 artifactToGenerate:
   - programmingLanguage: Java
     artifactVersion: 3.2.1-SNAPSHOT
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     solidCommonVocabVersion: "0.1.0-SNAPSHOT"
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs

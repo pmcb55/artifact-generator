@@ -251,7 +251,7 @@ within it)...
 
 ```
 My Pet Rock shininess is defined as: "How wonderfully shiny a rock is."
-in vocab [https://team.inrupt.net/public/vocab/PetRock.ttl#].
+in vocab [https://w3id.org/lit/vocab/demo/PetRock/].
 ```
 
 ## There's more!

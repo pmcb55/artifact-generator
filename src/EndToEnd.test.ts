@@ -726,12 +726,12 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJava}/src/main/java/com/inrupt/testing/SCHEMA_LIT_EXT.java`,
+          `${outputDirectoryJava}/src/main/java/com/lit/testing/SCHEMA_LIT_EXT.java`,
         )
         .toString();
       const expected = fs
         .readFileSync(
-          "test/resources/expectedOutput/java-rdf4j/src/main/java/com/inrupt/testing/SCHEMA_LIT_EXT.java",
+          "test/resources/expectedOutput/java-rdf4j/src/main/java/com/lit/testing/SCHEMA_LIT_EXT.java",
         )
         .toString();
       expect(output.substring(output.indexOf(" */"))).toBe(

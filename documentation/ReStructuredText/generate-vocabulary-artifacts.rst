@@ -2,10 +2,10 @@
 Generate Vocabulary Artifacts
 =============================
 
-In addition to Inrupt's :doc:`vocabulary libraries
+In addition to the LIT's :doc:`vocabulary libraries
 </reference/vocab-rdf>`, which provide convenience objects for many
-common terms/identifiers, Inrupt also provides an `Artifact Generator
-<https://github.com/inrupt/artifact-generator>`_ to generate your own
+common terms/identifiers, the LIT also provides an `Artifact Generator
+<https://github.com/pmcb55/artifact-generator>`_ to generate your own
 set of convenience objects.
 
 The `Artifact Generator`_ can take as input existing online
@@ -120,14 +120,14 @@ online or the filepath if the vocabulary is local.
 From a Single Input Resource
 ----------------------------
 
-The following example uses the Inrupt's publicly available PetRock
+The following example uses the the LIT's publicly available PetRock
 vocabulary (available at
-https://team.inrupt.net/public/vocab/PetRock.ttl) to generate a
+https://w3id.org/lit/vocab/demo/PetRock.ttl) to generate a
 JavaScript artifact ``PET_ROCK.js``.
 
 .. code-block:: sh
 
-   npx @pmcb55/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl
+   npx @pmcb55/artifact-generator generate --inputResources https://w3id.org/lit/vocab/demo/PetRock.ttl
 
 That is, the generate operation specifies the following options:
 
@@ -137,7 +137,7 @@ That is, the generate operation specifies the following options:
    * - ``--inputResources``
 
      - Set to the PetRock vocabulary's URI
-       ``https://team.inrupt.net/public/vocab/PetRock.ttl``.
+       ``https://w3id.org/lit/vocab/demo/PetRock.ttl``.
 
 You can run ``npx @pmcb55/artifact-generator generate --help`` for more
 details on the options.
@@ -210,7 +210,7 @@ deactivate the bundling by setting ``--supportBundling`` to false:
 
 .. code-block:: sh
 
-   npx @pmcb55/artifact-generator generate --inputResources https://team.inrupt.net/public/vocab/PetRock.ttl --supportBundling=false
+   npx @pmcb55/artifact-generator generate --inputResources https://w3id.org/lit/vocab/demo/PetRock.ttl --supportBundling=false
 
 Rollup is the default option from the CLI. You can specify other
 bundlers (e.g., Parcel, Webpack, etc.) in the :ref:`YAML configuration
@@ -327,4 +327,4 @@ Repository
 
 For more examples, as well as example ``.ttl`` files for term
 selection, see the `Artifact generator repository
-<https://github.com/inrupt/artifact-generator>`_.
+<https://github.com/pmcb55/artifact-generator>`_.

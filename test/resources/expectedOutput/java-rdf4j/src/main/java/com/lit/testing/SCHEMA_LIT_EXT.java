@@ -15,7 +15,7 @@
  *
  * Namespace IRI: [https://schema.org/]
  */
-package com.inrupt.testing;
+package com.lit.testing;
 
 import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.Namespace;

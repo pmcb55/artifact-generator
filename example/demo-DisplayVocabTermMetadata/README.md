@@ -33,7 +33,7 @@ will generate JavaScript using defaults.
       instructions with a clear output directory!).
     - `--force`, or '-f' to ensure re-generation with each example.
     - '--reportBestPracticeCompliance', or  '--bp': for each vocabulary, add a
-      report on its compliance to the Inrupt vocabulary Best Practice guidelines
+      report on its compliance to the LIT vocabulary Best Practice guidelines
       (added to the file's comment header)
     
 ```
@@ -114,6 +114,6 @@ vocabularies built from multiple input resources, or when using term selection
 resources (as in both cases we first need to write the 'augmented' vocabulary to
 a local Linked Data resource (such as a local Turtle file), so that Widoco can
 pick that temporary file up), so we don't yet expect to see any Widoco output
-for our Inrupt-chosen Schema.org terms. 
+for our LIT-chosen Schema.org terms. 
 
 ---

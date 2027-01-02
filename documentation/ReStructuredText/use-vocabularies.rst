@@ -93,7 +93,7 @@ data items (identified by their IRI strings) from a data entity
 Using Convenience Objects
 -------------------------
 
-To simplify the usage of pre-existing vocabularies, Inrupt's vocabulary
+To simplify the usage of pre-existing vocabularies, the LIT's vocabulary
 libraries provide convenience objects for many (but not all) common
 terms/identifiers you can use in your data entities:
 

@@ -7,7 +7,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     artifactDirectoryName: Java
     #
     # Here the template is picked from among the internally provided templates.

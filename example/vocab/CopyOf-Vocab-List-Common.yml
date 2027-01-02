@@ -28,7 +28,7 @@ artifactToGenerate:
 
     artifactDirectoryName: Java
     sourceFileExtension: java
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
 
     solidCommonVocabVersion: 0.0.3
     rdf4jVersion: 3.4.2

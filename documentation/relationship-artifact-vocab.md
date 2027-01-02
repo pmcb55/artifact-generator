@@ -13,9 +13,8 @@ Developers often need to work with terms from multiple vocabularies, which is
 why for convenience the Artifact Generator can bundle classes generated from
 multiple vocabularies into a single artifact. In this way, a developer can
 depend on a single artifact and import just the specific vocabulary classes
-they need to work with. For instance, Inrupt bundles over 40 common Linked Data
-vocabularies into a single artifact, and it bundles all Solid vocabularies
-into another single artifact, and all Inrupt vocabularies into yet another.
+they need to work with. For instance, the LIT bundles many common Linked Data
+vocabularies into a single artifact.
 
 Perhaps the single most important, and widely used, vocabulary today is
 Schema.org, from Google, Microsoft, Yahoo and Yandex. The official Linked Data

@@ -26,7 +26,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.lit.generated.vocab.common
+    javaPackageName: com.lit.lit.generated.vocab.common
     solidCommonVocabVersion: 0.1.0-SNAPSHOT
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs
