@@ -58,7 +58,7 @@ logA(`  ${TIME.TimeZone.asLanguage("es").comment}`);
 logSpacer();
 logQ(`What does Schema.org mean by a 'Person' (but in Italian please)?`);
 logA(
-  `(Well, Schema.org only provides English descriptions, but our Inrupt extension conveniently tells us):`,
+  `(Well, Schema.org only provides English descriptions, but our LIT extension conveniently tells us):`,
 );
 logA(`  ${SCHEMA_LIT.Person.asLanguage("it").comment}`);
 logA(`(In English, that would be):`);
@@ -67,7 +67,7 @@ logA(`  ${SCHEMA_LIT.Person.comment}`);
 logSpacer();
 logQ(`Do you know what Schema.org means by a 'Person' in Slovak...?`);
 logA(
-  `(Well no, Inrupt doesn't yet provide Slovak translations, but we'll seamlessly fallback to English):`,
+  `(Well no, the LIT doesn't yet provide Slovak translations, but we'll seamlessly fallback to English):`,
 );
 logA(`  ${SCHEMA_LIT.Person.asLanguage("sk").comment}`);
 

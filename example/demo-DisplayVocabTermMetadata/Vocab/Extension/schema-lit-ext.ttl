@@ -27,12 +27,12 @@ schema_lit_ext: a owl:Ontology, lit_gen:OntologyExtension ;
     owl:versionIRI <https://w3id.org/lit/vocab/extension/schema/0.0.1> ;
     dcterms:creator <https://pmcb.me> ;
     dcterms:issued "2019/06/18"^^xsd:date ;
-    dcterms:title "Inrupt extension adding multilingual meta-data for Schema.org terms" ;
-    dcterms:description """Inrupt extension to Schema.org terms providing
+    dcterms:title "LIT extension adding multilingual meta-data for Schema.org terms" ;
+    dcterms:description """LIT extension to Schema.org terms providing
  multilingual alternative names (i.e., labels) and translations for comments
  (e.g., for use directly as labels or tool-tips in user interfaces or error
  messages). This extension very deliberately cherry-picks the individual terms
- from Schema.org that Inrupt currently deem generally useful for Solid and Solid
+ from Schema.org that the LIT currently deems generally useful for
  applications (meaning we can provide a much cleaner, less noisy and smaller
  bundle size when generating programming language artifacts that provide
  convenient constants for just these selected terms, rather than including the

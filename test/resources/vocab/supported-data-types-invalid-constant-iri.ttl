@@ -7,7 +7,7 @@ prefix vann: <http://purl.org/vocab/vann/>
 prefix dcterms: <http://purl.org/dc/terms/>
 
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
-prefix test: <http://inrupt.com/vocab/test-namespace#>
+prefix test: <http://w3id.org/lit/vocab/test-namespace/>
 
 
 test: a owl:Ontology, lit_gen:Ontology ;
@@ -17,7 +17,7 @@ test: a owl:Ontology, lit_gen:Ontology ;
     dcterms:title "Code Generator vocabulary" ;
     dcterms:description "Vocabulary for terms used during Source Code Generation from RDF vocabularies." ;
     vann:preferredNamespacePrefix "test" ;
-    vann:preferredNamespaceUri "http://inrupt.com/vocab/test-namespace#" ;
+    vann:preferredNamespaceUri "http://w3id.org/lit/vocab/test-namespace/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 

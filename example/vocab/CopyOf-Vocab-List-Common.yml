@@ -37,13 +37,6 @@ artifactToGenerate:
     packaging:
       - packagingTool: maven
         groupId: com.lit
-#        repository:
-#          - type: repository
-#            id: cloudsmith-staging
-#            url: https://maven.cloudsmith.io/inrupt/sdk-staging/
-#          - type: snapshotRepository
-#            id: cloudsmith-development
-#            url: https://maven.cloudsmith.io/inrupt/sdk-development/
         publish:
           - key: "mavenLocal"
             command: "mvn --version && mvn install"

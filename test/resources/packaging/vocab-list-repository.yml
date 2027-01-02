@@ -35,10 +35,10 @@ artifactToGenerate:
         repository:
           - type: repository
             id: nexus-releases
-            url: https://nexus.inrupt.com/repository/maven-releases/
+            url: https://nexus.lit.com/repository/maven-releases/
           - type: snapshotRepository
             id: nexus-snapshots
-            url: https://nexus.inrupt.com/repository/maven-snapshots/
+            url: https://nexus.lit.com/repository/maven-snapshots/
   #      - packagingTool: gradle
   #        groupId: com.lit.test
   #        packagingFileName: build.gradle

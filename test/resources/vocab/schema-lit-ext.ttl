@@ -23,10 +23,10 @@ schema_lit_ext: a owl:Ontology, lit_gen:OntologyExtension ;
     owl:versionInfo "0.0.1" ;
     dcterms:creator <https://pmcb.me> ;
     dcterms:issued "2019/06/18"^^xsd:date ;
-    dcterms:title "Inrupt extension adding multilingual meta-data for Schema.org terms" ;
-    dcterms:description "Inrupt extension to Schema.org terms." ;
+    dcterms:title "LIT extension adding multilingual meta-data for Schema.org terms" ;
+    dcterms:description "LIT extension to Schema.org terms." ;
     vann:preferredNamespacePrefix "schema_lit_ext" ;
-    vann:preferredNamespaceUri "https://schema.org/" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/extension/schema/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 #

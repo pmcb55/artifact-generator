@@ -7,8 +7,8 @@ prefix vann: <http://purl.org/vocab/vann/>
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 # We very deliberately use the namespace of the vocab we want to extend.
-prefix test_vocab_1: <https://inrupt.com/vocab/static-test-1/>
-prefix test_vocab_1_extension: <https://inrupt.com/vocab/static-test-1/extension/>
+prefix test_vocab_1: <https://w3id.org/lit/vocab/static-test-1/>
+prefix test_vocab_1_extension: <https://w3id.org/lit/vocab/static-test-1/extension/>
 
 
 test_vocab_1_extension:
@@ -20,7 +20,7 @@ test_vocab_1_extension:
 	dcterms:description "Testing static file that references an extension file." ;
 	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
 	vann:preferredNamespacePrefix "test_vocab_1_extension" ;
-	vann:preferredNamespaceUri "https://inrupt.com/vocab/static-test-1/" .
+	vann:preferredNamespaceUri "https://w3id.org/lit/vocab/static-test-1/extension/" .
 
 # Add an Irish label to an existing vocab term.
 test_vocab_1:sampleTerm

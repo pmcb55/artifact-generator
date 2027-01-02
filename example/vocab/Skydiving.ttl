@@ -6,8 +6,8 @@ prefix dcterms: <http://purl.org/dc/terms/>
 
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix hobby: <https://inrupt.com/ns/vocab/hobby/>
-prefix skydive: <https://inrupt.com/vocab/demo/skydiving#>
+prefix hobby: <https://w3id.org/lit/vocab/demo/hobby/>
+prefix skydive: <https://w3id.org/lit/vocab/demo/skydiving/>
 
 skydive:
     a owl:Ontology, lit_gen:Ontology ;
@@ -17,7 +17,7 @@ skydive:
     dcterms:title "Skydiving vocabulary" ;
     dcterms:description "Vocabulary for the sport of skydiving." ;
     vann:preferredNamespacePrefix "skydive" ;
-    vann:preferredNamespaceUri "https://inrupt.com/vocab/demo/skydiving#" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/demo/skydiving/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 

@@ -73,10 +73,10 @@ artifactToGenerate:
         repository:
           - type: repository
             id: cloudsmith-staging
-            url: https://maven.cloudsmith.io/inrupt/sdk-staging/
+            url: https://maven.cloudsmith.io/lit/sdk-staging/
           - type: snapshotRepository
             id: cloudsmith-development
-            url: https://maven.cloudsmith.io/inrupt/sdk-development/
+            url: https://maven.cloudsmith.io/lit/sdk-development/
 
 
   # This is the configuration of the DEFAULT TypeScript artifact - i.e., where

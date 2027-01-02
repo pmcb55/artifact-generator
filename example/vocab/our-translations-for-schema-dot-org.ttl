@@ -6,7 +6,7 @@ prefix vann: <http://purl.org/vocab/vann/>
 prefix dcterms: <http://purl.org/dc/terms/>
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix our-translations-for-schema-dot-org: <http://inrupt.com/vocab/translation/schema#>
+prefix our-translations-for-schema-dot-org: <http://w3id.org/lit/vocab/translation/schema/>
 
 #
 # Note: This file is just an example. One open question (as of Aug 2019) is do
@@ -21,10 +21,10 @@ our-translations-for-schema-dot-org:
     owl:versionInfo "0.0.1" ;
     dcterms:creator "Jarlath Holleran" ;
     dcterms:date "2019/06/18" ;
-    dcterms:title "Inrupt extension adding multilingual metadata for Schema.org terms" ;
+    dcterms:title "LIT extension adding multilingual metadata for Schema.org terms" ;
     dcterms:description "Extension to Schema.org terms providing multilingual alternative names and translations for comments (e.g. for use directly as labels or tool-tips in user interfaces or error messages)" ;
     vann:preferredNamespacePrefix "our-translations-for-schema-dot-org" ;
-    vann:preferredNamespaceUri "https://schema.org/" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/translation/schema/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 

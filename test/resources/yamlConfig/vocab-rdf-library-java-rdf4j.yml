@@ -41,7 +41,7 @@ artifactToGenerate:
             fileName: pom.xml
 
 vocabList:
-  - descriptionFallback: Snippet of Schema.org with Inrupt extensions...
+  - descriptionFallback: Snippet of Schema.org with LIT extensions...
     inputResources:
       - ../vocab/schema-snippet.ttl
     termSelectionResource: ../vocab/schema-lit-ext.ttl

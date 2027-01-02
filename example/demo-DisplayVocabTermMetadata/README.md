@@ -59,7 +59,7 @@ see the [Quick Start](../../README.md#quick-start) section of the main README.
   - Bundles a real remote vocab with our local Pet Rock vocab (in this case the
     W3C standard Time vocabulary that defines (as of mid-2022) 20 Classes and 61
     Properties related to 'time').
-  - We also show an example of using an Inrupt-defined extension resource to
+  - We also show an example of using an LIT-defined extension resource to
     cherry-pick popular terms from the Schema.org vocabulary (which contains (as
     of mid-2022) about 2,500 terms), and that also extends those chosen 
     Schema.org terms with translations of their labels and comments into
@@ -71,7 +71,7 @@ npx @pmcb55/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bun
 
 - See the newly generated Java folder, and extra source-code files for the new
   remote vocab (W3C's Time), and our cherry-picked Schema.org terms, as choosen
-  by Inrupt.
+  by the LIT.
 
 
 # Watcher mode

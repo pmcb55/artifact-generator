@@ -6,17 +6,17 @@ prefix vann: <http://purl.org/vocab/vann/>
 prefix dcterms: <http://purl.org/dc/terms/>
 
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
-prefix schema_lit_ext: <http://inrupt.com/>
+prefix schema_lit_ext: <https://w3id.org/lit/vocab/extension/schema/>
 
 
 schema_lit_ext:
     a owl:Ontology, lit_gen:Ontology ;
     owl:versionInfo "1" ;
     dcterms:date "2019/06/18" ;
-    dcterms:title "Inrupt extension adding multilingual meta-data for Schema.org terms" ;
+    dcterms:title "LIT extension adding multilingual meta-data for Schema.org terms" ;
     dcterms:description "Extension to Schema.org terms providing multilingual alternative names and translations for comments (e.g. for use directly as labels or tool-tips in user interfaces or error messages)" ;
     vann:preferredNamespacePrefix "schema-lit-ext" ;
-    vann:preferredNamespaceUri "https://schema.org/" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/extension/schema/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 

@@ -7,18 +7,18 @@ prefix schema: <https://schema.org/>
 
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix hobby: <https://inrupt.com/ns/vocab/hobby/>
-prefix pet_rock: <https://team.inrupt.net/public/vocab/PetRock.ttl#>
+prefix hobby: <https://w3id.org/lit/vocab/demo/hobby/>
+prefix pet_rock: <https://w3id.org/lit/vocab/demo/PetRock/>
 
 pet_rock: a owl:Ontology, lit_gen:Ontology ;
     owl:versionInfo "0.0.1" ;
-    owl:versionIRI <https://team.inrupt.net/public/vocab/PetRock.ttl/0.0.1> ;
+    owl:versionIRI <https://w3id.org/lit/vocab/demo/PetRock.ttl/0.0.1> ;
     dcterms:creator "Pat McBennett" ;
     dcterms:date "2019/07/28" ;
     dcterms:title "Pet Rock vocabulary"@en ;
     dcterms:description "Vocabulary for Pet Rock collectors, including terms for describing the characteristics of Pet Rocks..."@en ;
     vann:preferredNamespacePrefix "pet_rock" ;
-    vann:preferredNamespaceUri "https://team.inrupt.net/public/vocab/PetRock.ttl#" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/demo/PetRock/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 
