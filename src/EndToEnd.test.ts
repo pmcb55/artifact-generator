@@ -74,10 +74,10 @@ describe("End-to-end tests", () => {
       const error = await artifactGenerator.generate().catch((e: Error) => e);
       expect(error.message).toContain("sampleTerm");
       expect(error.message).toContain(
-        "https://inrupt.net/vocab/different-IRI#",
+        "https://w3id.org/lit/vocab/different-IRI#",
       );
       expect(error.message).toContain(
-        "https://inrupt.net/vocab/not-matching-preferred-namespace-IRI#",
+        "https://w3id.org/lit/vocab/not-matching-preferred-namespace-IRI#",
       );
       expect(error.message).toContain(errorFilename);
     });

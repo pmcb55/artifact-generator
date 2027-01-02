@@ -8,7 +8,7 @@ prefix vann:     <http://purl.org/vocab/vann/>
 
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix test_vocab: <https://inrupt.net/vocab/not-matching-preferred-namespace-IRI#>
+prefix test_vocab: <https://w3id.org/lit/vocab/not-matching-preferred-namespace-IRI#>
 
 
 test_vocab: a owl:Ontology, lit_gen:Ontology ;
@@ -21,6 +21,6 @@ test_vocab: a owl:Ontology, lit_gen:Ontology ;
  descriptive messages or display within a UI, or error messages).""" ;
 	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
 	vann:preferredNamespacePrefix "demo" ;
-	vann:preferredNamespaceUri "https://inrupt.net/vocab/not-matching-preferred-namespace-IRI#" .
+	vann:preferredNamespaceUri "https://w3id.org/lit/vocab/not-matching-preferred-namespace-IRI#" .
 
-<https://inrupt.net/vocab/different-IRI#sampleTerm> a rdfs:Class .
+<https://w3id.org/lit/vocab/different-IRI#sampleTerm> a rdfs:Class .
