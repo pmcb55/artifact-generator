@@ -698,7 +698,6 @@ describe("Artifact Generator unit tests", () => {
       // and dynamic about the commands we run.
       expect(
         fs.existsSync(
-          // `${outputDirectory}/${getArtifactDirectorySourceCode()}/JavaScript/templated-@inrupt-test/test-prefix-generated-vocab-common-TEST@10.11.12`
           `${outputDirectory}/${getArtifactDirectorySourceCode()}/JavaScript/templated---@-file`,
         ),
       ).toBe(true);

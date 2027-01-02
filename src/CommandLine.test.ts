@@ -13,7 +13,7 @@ const mockedExecSync = jest.mocked(childProcess.execSync) as jest.Mock;
 
 const defaultInputs = {
   artifactName: "@pmcb55/generator-vocab-schema-ext",
-  authorSet: new Set(["lit@inrupt.com"]),
+  authorSet: new Set(["https://pmcb.me"]),
   npmRegistry: "http://localhost:4873/",
 };
 

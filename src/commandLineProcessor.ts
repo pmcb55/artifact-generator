@@ -169,7 +169,7 @@ export function processCommandLine(
             .boolean("reportBestPracticeCompliance")
             .describe(
               "reportBestPracticeCompliance",
-              "For each vocabulary, add a report on its compliance to the Inrupt vocabulary Best Practice guidelines (added to the file's comment header)",
+              "For each vocabulary, add a report on its compliance to the LIT vocabulary Best Practice guidelines (added to the file's comment header)",
             )
             .alias("bp", "reportBestPracticeCompliance")
             .default("reportBestPracticeCompliance", true)

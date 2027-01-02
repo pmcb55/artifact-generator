@@ -156,7 +156,7 @@ const SUPPORTED_LITERAL_TYPES = [RDFS.Literal];
 const SUPPORTED_CONSTANT_STRING_TYPES = [ARTIFACT_GENERATOR.ConstantString];
 
 // Useful for defining constant IRIs that are not intended to be related to the
-// vocabulary itself - for example, the Inrupt test vocabulary defines a number
+// vocabulary itself - for example, the LIT test vocabulary defines a number
 // of constant IRIs to represent a test Pod, and test Containers within that Pod
 // and test Resources within Containers within that Pod. None of those IRIs are
 // related to the IRI of the test vocabulary itself. We specifically prevent
