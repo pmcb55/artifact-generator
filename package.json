@@ -1,6 +1,6 @@
 {
   "name": "@pmcb55/artifact-generator",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "A generator for building artifacts (e.g. Java JARs, NPM modules, etc.) from RDF vocabularies.",
   "main": "dist/index.js",
   "bin": {
