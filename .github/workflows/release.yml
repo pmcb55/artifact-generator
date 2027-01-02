@@ -19,7 +19,7 @@ jobs:
       run: |
         npm ci
         npm test
-        npm publish
+        npm publish --access public
         echo "Packages published. To install, run:"
         echo ""
         echo "    npm install @pmcb55/artifact-generator"
