@@ -5,18 +5,18 @@ prefix schema:   <https://schema.org/>
 prefix vann:     <http://purl.org/vocab/vann/>
 prefix dcterms:  <http://purl.org/dc/terms/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix just-the-terms-we-want-from-schema-org: <http://inrupt.com/vocab/just-the-terms-we-want-from-schema-org#>
+prefix just-the-terms-we-want-from-schema-org: <https://w3id.org/lit/vocab/just-the-terms-we-want-from-schema-org/>
 
 
 just-the-terms-we-want-from-schema-org:
-    a owl:Ontology, inrupt_gen:Ontology ;
+    a owl:Ontology, lit_gen:Ontology ;
     owl:versionInfo "0.0.1" ;
     dcterms:creator "Pat McBennett" ;
     dcterms:date "2019/07/28" ;
-    dcterms:title "Inrupt example showing how to select specific terms from Schema.org." ;
-    dcterms:description "Inrupt example showing how to select specific terms from Schema.org." ;
+    dcterms:title "LIT example showing how to select specific terms from Schema.org." ;
+    dcterms:description "LIT example showing how to select specific terms from Schema.org." ;
     vann:preferredNamespacePrefix "just-the-terms-we-want-from-schema-org" ;
     vann:preferredNamespaceUri "https://schema.org/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .

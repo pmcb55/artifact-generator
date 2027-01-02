@@ -1,4 +1,4 @@
-import yaml from "js-yaml";
+import { load as yamlLoad } from "js-yaml";
 import path from "path";
 import moment from "moment";
 import debug from "debug";
@@ -423,7 +423,7 @@ export class GeneratorConfiguration {
     }
     if (config.artifactGeneratorVersion !== packageDotJson.version) {
       _debug(
-        `You are running version [${packageDotJson.version}] of the Artifact Generator, but reading a configuration file validated for version [${config.artifactGeneratorVersion}]. Please check https://github.com/inrupt/artifact-generator/releases to verify compatibility.`,
+        `You are running version [${packageDotJson.version}] of the Artifact Generator, but reading a configuration file validated for version [${config.artifactGeneratorVersion}]. Please check https://github.com/pmcb55/artifact-generator/releases to verify compatibility.`,
       );
     }
 
@@ -495,10 +495,11 @@ export class GeneratorConfiguration {
     let configuration: any = {};
     try {
       _debug(`\nProcessing configuration file [${configFile}]...`);
-      configuration = yaml.load(fs.readFileSync(configFile, "utf8"));
-      if (!configuration) {
+      const fileContents = fs.readFileSync(configFile, "utf8").trim();
+      if (fileContents.length === 0) {
         throw new Error(`Empty configuration file: [${configFile}]`);
       }
+      configuration = yamlLoad(fileContents, { filename: configFile });
 
       if (configuration.license) {
         configuration.license.path = this.normalizeRelativePath(
@@ -617,6 +618,11 @@ export class GeneratorConfiguration {
     ];
 
     if (cliConfig.artifactToGenerate[0].supportBundling) {
+      cliConfig.babelCoreVersion = "^7.29.21";
+      cliConfig.rollupVersion = "^5.2.1";
+      cliConfig.rollupBabelPluginVersion = "^7.2.1";
+      cliConfig.rollupCommonjsPluginVersion = "^29.1.2";
+      cliConfig.rollupNodeResolveVersion = "^16.1.0";
       cliConfig.artifactToGenerate[0].packaging.push(ROLLUP_DEFAULT);
     } else {
       cliConfig.artifactToGenerate[0].packaging[0].packagingTemplates.push(

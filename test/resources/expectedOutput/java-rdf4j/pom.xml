@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.inrupt.test</groupId>
+    <groupId>com.lit.test</groupId>
     <artifactId>generated-vocab-common-TEST</artifactId>
     <version>3.2.1-SNAPSHOT</version>
     <packaging>jar</packaging>
@@ -13,12 +13,12 @@
 
  - override-name: Vocabulary for terms used during Source Code Generation from RDF vocabularies.
 
- - schema_inrupt_ext: Inrupt extension to Schema.org terms.</description>
+ - schema_lit_ext: LIT extension to Schema.org terms.</description>
 
     <developers>
         <developer>
-            <name>@inrupt/artifact-generator</name>
-            <url>https://github.com/inrupt/artifact-generator</url>
+            <name>@pmcb55/artifact-generator</name>
+            <url>https://github.com/pmcb55/artifact-generator</url>
         </developer>
     </developers>
 
@@ -29,7 +29,7 @@
             <name>Pat McBennett</name>
         </contributor>
         <contributor>
-            <name>https://inrupt.com/profile/card/#us</name>
+            <name>https://pmcb.me</name>
         </contributor>
     </contributors>
 

@@ -7,9 +7,9 @@ prefix skos: <http://www.w3.org/2004/02/skos/core#>
 prefix vann: <http://purl.org/vocab/vann/>
 
 prefix schema: <https://schema.org/>
-prefix schema_inrupt_ext: <https://w3id.org/inrupt/vocab/extension/schema#>
+prefix schema_lit_ext: <https://w3id.org/lit/vocab/extension/schema/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 #
 # Extensions deliberately add (i.e. extend) existing terms in existing
@@ -19,14 +19,14 @@ prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
 # So we very deliberately re-use the underlying vocab's namespace, but use our
 # own prefix to try and differentiate.
 #
-schema_inrupt_ext: a owl:Ontology, inrupt_gen:OntologyExtension ;
+schema_lit_ext: a owl:Ontology, lit_gen:OntologyExtension ;
     owl:versionInfo "0.0.1" ;
-    dcterms:creator <https://inrupt.com/profile/card/#us> ;
+    dcterms:creator <https://pmcb.me> ;
     dcterms:issued "2019/06/18"^^xsd:date ;
-    dcterms:title "Inrupt extension adding multilingual meta-data for Schema.org terms" ;
-    dcterms:description "Inrupt extension to Schema.org terms." ;
-    vann:preferredNamespacePrefix "schema_inrupt_ext" ;
-    vann:preferredNamespaceUri "https://schema.org/" ;
+    dcterms:title "LIT extension adding multilingual meta-data for Schema.org terms" ;
+    dcterms:description "LIT extension to Schema.org terms." ;
+    vann:preferredNamespacePrefix "schema_lit_ext" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/extension/schema/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 #

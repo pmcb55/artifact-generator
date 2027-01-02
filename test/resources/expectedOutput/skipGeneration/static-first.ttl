@@ -4,12 +4,12 @@ prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix dcterms: <http://purl.org/dc/terms/>
 prefix vann: <http://purl.org/vocab/vann/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
-prefix test_vocab_1: <https://inrupt.com/vocab/static-test-1/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
+prefix test_vocab_1: <https://w3id.org/lit/vocab/static-test-1/>
 
 
 test_vocab_1:
-	a owl:Ontology, inrupt_gen:Ontology ;
+	a owl:Ontology, lit_gen:Ontology ;
 	owl:versionInfo "1" ;
 	dcterms:creator "PatMcB" ;
 	dcterms:date "2019/01/01" ;
@@ -17,7 +17,7 @@ test_vocab_1:
 	dcterms:description "Testing static file won't cause re-generation." ;
 	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
 	vann:preferredNamespacePrefix "test_vocab_1" ;
-	vann:preferredNamespaceUri "https://inrupt.com/vocab/static-test-1/" .
+	vann:preferredNamespaceUri "https://w3id.org/lit/vocab/static-test-1/" .
 
 test_vocab_1:sampleTerm a rdfs:Class ;
   rdfs:label "We have a label, but no comment!" .

@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    npmModuleScope: "@inrupt/"
+    npmModuleScope: "@pmcb55/"
     rdfjsImplVersion: "^1.1.0"
     solidCommonVocabVersion: "^1.4.0"
     artifactDirectoryName: JavaScript
@@ -19,7 +19,7 @@ artifactToGenerate:
     sourceFileExtension: js
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates:
           - templateInternal: solidCommonVocabDependent/javascript/package.hbs
             fileName: package.json
@@ -30,7 +30,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ../../vocab/schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext.ttl
+    termSelectionResource: schema-lit-ext.ttl
     # This is needed because Schema.org doesn't provide explicit vocab
     # metadata.
     namespaceIriOverride: https://schema.org/

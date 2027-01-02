@@ -39,7 +39,7 @@ const COMPLETE_VOCAB = {
 
 const COMPLETE_CONFIG = {
   artifactName: ARTIFACT_NAME,
-  generatorName: "@inrupt/artifact-generator",
+  generatorName: "@pmcb55/artifact-generator",
   artifactGeneratorVersion: packageDotJson.version,
   generatedTimestamp: "January 1, 2000 00:00 AM",
   artifactToGenerate: [COMPLETE_JAVA_ARTIFACT],

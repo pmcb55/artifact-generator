@@ -25,6 +25,7 @@ import {
 import { Resource } from "./Resource.js";
 import { FileGenerator } from "./generator/FileGenerator.js";
 import { BestPracticeReportGenerator } from "./generator/BestPracticeReportGenerator.js";
+import type { ComplianceReportState } from "./generator/BestPracticeReportGenerator.js";
 import { describeInput, describeTemplateVocab } from "./Util.js";
 
 interface LiteralEntry {
@@ -32,6 +33,20 @@ interface LiteralEntry {
   valueEscapedForJavaScript: string;
   valueEscapedForJava: string;
   language: string;
+}
+
+export interface TermDetails {
+  name: string;
+  nameEscapedForLanguage: string;
+  nameEscapedForJava: string;
+  comment: string | undefined;
+  labels: LiteralEntry[];
+  comments: LiteralEntry[];
+  definitions: LiteralEntry[];
+  seeAlsos: Set<Record<string, string>> | undefined;
+  isDefinedBys: Set<Record<string, string>> | undefined;
+  termDescription: string | undefined;
+  rdfTypes: Set<Record<string, string>> | undefined;
 }
 
 export interface TemplateInput {
@@ -48,11 +63,11 @@ export interface TemplateInput {
   artifactGeneratorVersion?: unknown;
   sourceRdfResources?: string;
   sourceTemplateVocab?: unknown;
-  classes: unknown[];
-  properties: unknown[];
-  literals: unknown[];
-  constantIris: unknown[];
-  constantStrings: unknown[];
+  classes: TermDetails[];
+  properties: TermDetails[];
+  literals: TermDetails[];
+  constantIris: TermDetails[];
+  constantStrings: TermDetails[];
   inputResources?: unknown;
   vocabListFile?: unknown;
   vocabListFileIgnore?: unknown;
@@ -76,10 +91,9 @@ export interface TemplateInput {
   runMavenInstall?: unknown;
   runNpmPublish?: unknown;
   runWidoco?: unknown;
-  noPrompt?: unknown;
   supportBundling?: unknown;
   localCopyAsTurtleDirectory?: string;
-  complianceReport?: unknown;
+  complianceReport?: ComplianceReportState;
   [key: string]: unknown;
 }
 
@@ -142,7 +156,7 @@ const SUPPORTED_LITERAL_TYPES = [RDFS.Literal];
 const SUPPORTED_CONSTANT_STRING_TYPES = [ARTIFACT_GENERATOR.ConstantString];
 
 // Useful for defining constant IRIs that are not intended to be related to the
-// vocabulary itself - for example, the Inrupt test vocabulary defines a number
+// vocabulary itself - for example, the LIT test vocabulary defines a number
 // of constant IRIs to represent a test Pod, and test Containers within that Pod
 // and test Resources within Containers within that Pod. None of those IRIs are
 // related to the IRI of the test vocabulary itself. We specifically prevent
@@ -187,7 +201,7 @@ export class DatasetHandler {
    * @param namespace
    * @returns {{comments: [], isDefinedBy, seeAlsos: Set<any>, nameEscapedForJava: string, nameEscapedForLanguage: *, name: string, comment: string, definitions: [], labels: []}|null}
    */
-  handleTerm(quad: Quad, namespace: string, rdfType: Term) {
+  handleTerm(quad: Quad, namespace: string, rdfType: Term): TermDetails | null {
     const labels: LiteralEntry[] = [];
 
     const fullName = quad.subject.value;
@@ -515,7 +529,7 @@ export class DatasetHandler {
 
   static describeNamespaceInUse(
     namespace: string,
-    namespaceIriOverride: string,
+    namespaceIriOverride?: string,
   ) {
     const override = namespaceIriOverride
       ? `, but we're using namespace OVERRIDE [${namespaceIriOverride}])`
@@ -814,15 +828,17 @@ export class DatasetHandler {
       namespaceIri: "",
     };
 
-    result.rollupVersion = this.vocabData.rollupVersion;
-    result.rollupBabelPluginVersion = this.vocabData.rollupBabelPluginVersion;
+    result.rollupVersion = this.vocabData.rollupVersion ?? "^5.2.1";
+    result.rollupBabelPluginVersion =
+      this.vocabData.rollupBabelPluginVersion ?? "^7.2.1";
     result.rollupCommonjsPluginVersion =
-      this.vocabData.rollupCommonjsPluginVersion;
-    result.rollupNodeResolveVersion = this.vocabData.rollupNodeResolveVersion;
+      this.vocabData.rollupCommonjsPluginVersion ?? "^29.1.2";
+    result.rollupNodeResolveVersion =
+      this.vocabData.rollupNodeResolveVersion ?? "^16.1.0";
 
     result.webpackVersion = this.vocabData.webpackVersion;
     result.webpackCliVersion = this.vocabData.webpackCliVersion;
-    result.babelCoreVersion = this.vocabData.babelCoreVersion;
+    result.babelCoreVersion = this.vocabData.babelCoreVersion ?? "^7.29.21";
     result.babelLoaderVersion = this.vocabData.babelLoaderVersion;
 
     result.generatedTimestamp = this.vocabData.generatedTimestamp;
@@ -922,8 +938,6 @@ export class DatasetHandler {
     result.runMavenInstall = this.vocabData.runMavenInstall;
     result.runNpmPublish = this.vocabData.runNpmPublish;
     result.runWidoco = this.vocabData.runWidoco;
-    result.noPrompt = this.vocabData.noPrompt;
-    result.supportBundling = this.vocabData.supportBundling;
     result.supportBundling = this.vocabData.supportBundling;
 
     if (this.vocabData.localCopyAsTurtleDirectory) {
@@ -1299,9 +1313,9 @@ export class DatasetHandler {
    * @returns {*}
    */
   lookupNamespaceDetails(
-    vocabularyIri: string | undefined,
-    namespaceIriOverride: string,
-    namespacePrefixOverride: string,
+    vocabularyIri: string,
+    namespaceIriOverride?: string,
+    namespacePrefixOverride?: string,
   ) {
     const result: {
       vannNamespaceIri?: string;
@@ -1409,7 +1423,13 @@ export class DatasetHandler {
     }
 
     const allPredicateQuads = [
-      ...this.fullDataset.match(rdf.namedNode(vocabularyIri), predicate, null),
+      ...this.fullDataset.match(
+        vocabularyIri.startsWith("_:")
+          ? rdf.blankNode(vocabularyIri.slice(2))
+          : rdf.namedNode(vocabularyIri),
+        predicate,
+        null,
+      ),
     ];
 
     if (allPredicateQuads.length === 0) {
@@ -1453,7 +1473,9 @@ export class DatasetHandler {
       );
     }
 
-    return predicateQuad.object.value;
+    return predicateQuad.object.termType === "BlankNode"
+      ? `_:${predicateQuad.object.value}`
+      : predicateQuad.object.value;
   }
 
   /**

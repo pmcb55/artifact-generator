@@ -270,11 +270,14 @@ describe("Vocab generator unit tests", () => {
   });
 
   describe("Generating data", () => {
-    const vocabGenerator = new VocabGenerator({
-      inputResources: [],
-      artifactVersion: "1.0.0",
-      moduleNamePrefix: "generated-vocab-",
-    });
+    const vocabGenerator = new VocabGenerator(
+      {
+        inputResources: [],
+        artifactVersion: "1.0.0",
+        moduleNamePrefix: "generated-vocab-",
+      },
+      {},
+    );
 
     it("should report input and term selection resources in generation failures", async () => {
       vocabGenerator.artifactDetails = {
@@ -293,11 +296,14 @@ describe("Vocab generator unit tests", () => {
   });
 
   describe("Building the Template input", () => {
-    const vocabGenerator = new VocabGenerator({
-      inputResources: [],
-      artifactVersion: "1.0.0",
-      moduleNamePrefix: "generated-vocab-",
-    });
+    const vocabGenerator = new VocabGenerator(
+      {
+        inputResources: [],
+        artifactVersion: "1.0.0",
+        moduleNamePrefix: "generated-vocab-",
+      },
+      {},
+    );
 
     it("should create a simple JSON object with all the fields", async () => {
       const result = await vocabGenerator.buildTemplateInput(
@@ -511,11 +517,14 @@ describe("Vocab generator unit tests", () => {
     });
 
     it("should allow the prefix for the name of the module can be configured", async () => {
-      const overridePrefixGenerator = new VocabGenerator({
-        inputResources: [],
-        artifactVersion: "1.0.0",
-        moduleNamePrefix: "my-company-prefix-",
-      });
+      const overridePrefixGenerator = new VocabGenerator(
+        {
+          inputResources: [],
+          artifactVersion: "1.0.0",
+          moduleNamePrefix: "my-company-prefix-",
+        },
+        {},
+      );
 
       const result = await overridePrefixGenerator.buildTemplateInput(
         mergeDatasets([vocabMetadata, testDataset]),
@@ -653,11 +662,14 @@ describe("Vocab generator unit tests", () => {
   });
 
   describe("Vocab terms from extension dataset", () => {
-    const vocabGenerator = new VocabGenerator({
-      inputResources: [],
-      artifactVersion: "1.0.0",
-      moduleNamePrefix: "generated-vocab-",
-    });
+    const vocabGenerator = new VocabGenerator(
+      {
+        inputResources: [],
+        artifactVersion: "1.0.0",
+        moduleNamePrefix: "generated-vocab-",
+      },
+      {},
+    );
 
     it("should override label terms of the main datasets", async () => {
       const result = await vocabGenerator.buildTemplateInput(
@@ -757,11 +769,14 @@ describe("Vocab generator unit tests", () => {
     });
 
     it("should create definition vocab terms for literals from extensions", async () => {
-      const generator = new VocabGenerator({
-        inputResources: [],
-        artifactVersion: "1.0.0",
-        moduleNamePrefix: "my-company-prefix-",
-      });
+      const generator = new VocabGenerator(
+        {
+          inputResources: [],
+          artifactVersion: "1.0.0",
+          moduleNamePrefix: "my-company-prefix-",
+        },
+        {},
+      );
 
       const result = await generator.buildTemplateInput(
         mergeDatasets([testDataset, literalDataset]),
@@ -845,7 +860,7 @@ describe("Vocab generator unit tests", () => {
       expect(result.authorSet.has("Jarlath Holleran"));
     });
 
-    it("should default to lit-js@inrupt.com if authors in not contained in owl:Ontology terms", async () => {
+    it("should use default author if no authors are contained in owl:Ontology terms", async () => {
       const owlOntologyDatasetWithNoAuthor = datasetFrom([
         rdf.quad(extSubject, RDF.type, OWL.Ontology),
         rdf.quad(extSubject, RDFS.label, rdf.literal("Extension label")),
@@ -872,7 +887,7 @@ describe("Vocab generator unit tests", () => {
         owlOntologyDatasetWithNoAuthor,
       );
 
-      expect(result.authorSet.has("@inrupt/artifact-generator-js"));
+      expect(result.authorSet.has("@pmcb55/artifact-generator-js"));
     });
   });
 });

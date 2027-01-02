@@ -3,8 +3,8 @@ import type { DatasetCore, Quad } from "@rdfjs/types";
 import rdf from "rdf-ext";
 
 import {
-  INRUPT_BEST_PRACTICE_NAMESPACE,
-  INRUPT_BEST_PRACTICE_NAMESPACE_PREFIX,
+  LIT_BEST_PRACTICE_NAMESPACE,
+  LIT_BEST_PRACTICE_NAMESPACE_PREFIX,
 } from "./CommonTerms.js";
 
 // TODO: Consider moving these functions into 'GeneratorConfiguration.js'
@@ -79,9 +79,9 @@ export function mergeDatasets(
 }
 
 export function curie(iri: string): string {
-  if (iri.startsWith(INRUPT_BEST_PRACTICE_NAMESPACE)) {
-    return `${INRUPT_BEST_PRACTICE_NAMESPACE_PREFIX}:${iri.substring(
-      INRUPT_BEST_PRACTICE_NAMESPACE.length,
+  if (iri.startsWith(LIT_BEST_PRACTICE_NAMESPACE)) {
+    return `${LIT_BEST_PRACTICE_NAMESPACE_PREFIX}:${iri.substring(
+      LIT_BEST_PRACTICE_NAMESPACE.length,
     )}`;
   }
 

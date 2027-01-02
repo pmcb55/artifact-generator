@@ -1,0 +1,29 @@
+{{#if license/header}}
+  {{license/header}}
+
+{{/if}}import { 
+  LitPrefixMap as _LitPrefixMap, 
+  registerVocabPrefixes as _registerVocabPrefixes 
+} from '@pmcb55/lit-vocab-util';
+
+{{#each generatedVocabs}}
+  import {
+  {{vocabNameUpperCase}}_VOCAB } from "./GeneratedVocab/{{vocabNameUpperCase}}.js";
+  export {
+  {{vocabNameUpperCase}}_VOCAB,
+  {{vocabNameUpperCase}}_VOCAB_instance } from "./GeneratedVocab/{{vocabNameUpperCase}}.js";
+{{/each}}
+
+export const ALL_{{artifactName}}
+= [
+{{#each generatedVocabs}}{{vocabNameUpperCase}}_VOCAB{{#unless @last}},
+  {{/unless}}{{/each}}
+];
+
+// Look for LIT Host Component-related terms when building prefix map from 
+// these vocabs.
+export const ALL_{{artifactName}}_prefix_map = new _LitPrefixMap();
+
+_registerVocabPrefixes(
+  ALL_{{artifactName}}_prefix_map,
+  ALL_{{artifactName}});

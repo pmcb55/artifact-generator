@@ -13,7 +13,7 @@ JavaScript, generated from a demo [Pet Rock](../vocab/PetRock.ttl) vocabulary.
 - Run `npm ci` in this demo folder.
 - Run:
   ```
-  npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --noPrompt --force
+  npx @pmcb55/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --force
   ```
 - Run `node index.js` and ...
 - ...you should see a set of self-explanatory questions and answers output to
@@ -27,18 +27,17 @@ will generate JavaScript using defaults.
 - We start with a local RDF vocabulary: [PetRock.ttl](../vocab/PetRock.ttl).
 - Generate JavaScript artifact from this vocabulary: 
   - Using the command-line options: 
-    - `--noPrompt` no interactive prompting (we're happy with defaults).
     - `--clearOutputDirectory`, or '-c' to clear out the target output directory
       (in case we ran the Quick Setup steps above). Generally we very rarely
       need to use this option, but here it's just to ensure we start these
       instructions with a clear output directory!).
     - `--force`, or '-f' to ensure re-generation with each example.
     - '--reportBestPracticeCompliance', or  '--bp': for each vocabulary, add a
-      report on its compliance to the Inrupt vocabulary Best Practice guidelines
+      report on its compliance to the LIT vocabulary Best Practice guidelines
       (added to the file's comment header)
     
 ```
-npx @inrupt/artifact-generator generate --inputResources ./vocab/PetRock.ttl --noPrompt --force --clearOutputDirectory
+npx @pmcb55/artifact-generator generate --inputResources ./vocab/PetRock.ttl --force --clearOutputDirectory
 ```
 
 - See the generated code in `./Generated`.
@@ -60,19 +59,19 @@ see the [Quick Start](../../README.md#quick-start) section of the main README.
   - Bundles a real remote vocab with our local Pet Rock vocab (in this case the
     W3C standard Time vocabulary that defines (as of mid-2022) 20 Classes and 61
     Properties related to 'time').
-  - We also show an example of using an Inrupt-defined extension resource to
+  - We also show an example of using an LIT-defined extension resource to
     cherry-pick popular terms from the Schema.org vocabulary (which contains (as
     of mid-2022) about 2,500 terms), and that also extends those chosen 
     Schema.org terms with translations of their labels and comments into
     multiple other languages (e.g., French, Spanish, German, etc.).
 
 ```
-npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --noPrompt --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bundle.yml --force
 ```
 
 - See the newly generated Java folder, and extra source-code files for the new
   remote vocab (W3C's Time), and our cherry-picked Schema.org terms, as choosen
-  by Inrupt.
+  by the LIT.
 
 
 # Watcher mode
@@ -81,7 +80,7 @@ npx @inrupt/artifact-generator generate --vocabListFile ./Vocab/sample-vocab-bun
   command to trigger real-time regeneration of local vocab source-code files:
 
 ```
-npx @inrupt/artifact-generator watch --vocabListFile ./Vocab/sample-vocab-bundle.yml --noPrompt --force
+npx @pmcb55/artifact-generator watch --vocabListFile ./Vocab/sample-vocab-bundle.yml --force
 ```
 
 - Change something, e.g., add how very expensive Pet Rocks have become!
@@ -97,7 +96,7 @@ line option to ask the Artifact Generator to automatically generate HTML
 documentation for each of the vocabularies we specified:
 
 ```
-npx @inrupt/artifact-generator generate --inputResources ./vocab/PetRock.ttl --noPrompt --runWidoco --force
+npx @pmcb55/artifact-generator generate --inputResources ./vocab/PetRock.ttl --runWidoco --force
 ```
 
 Browse to 
@@ -115,6 +114,6 @@ vocabularies built from multiple input resources, or when using term selection
 resources (as in both cases we first need to write the 'augmented' vocabulary to
 a local Linked Data resource (such as a local Turtle file), so that Widoco can
 pick that temporary file up), so we don't yet expect to see any Widoco output
-for our Inrupt-chosen Schema.org terms. 
+for our LIT-chosen Schema.org terms. 
 
 ---

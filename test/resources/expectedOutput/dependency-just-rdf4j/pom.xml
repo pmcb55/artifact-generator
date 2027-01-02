@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.inrupt.test</groupId>
+    <groupId>com.lit.test</groupId>
     <artifactId>generated-vocab-TEST</artifactId>
     <version>0.1.5-SNAPSHOT</version>
     <packaging>jar</packaging>
@@ -11,12 +11,12 @@
     <name>generated-vocab-TEST</name>
     <description>Bundle of [1] vocabulary that bundles the following:
 
- - schema_inrupt_ext: Inrupt extension to Schema.org terms.</description>
+ - schema_lit_ext: LIT extension to Schema.org terms.</description>
 
     <developers>
         <developer>
-            <name>@inrupt/artifact-generator</name>
-            <url>https://github.com/inrupt/artifact-generator</url>
+            <name>@pmcb55/artifact-generator</name>
+            <url>https://github.com/pmcb55/artifact-generator</url>
         </developer>
     </developers>
 
@@ -24,7 +24,7 @@
         <!-- The contributors listed here are the authors of the vocabularies
         on which these artifacts are based. -->
         <contributor>
-            <name>https://inrupt.com/profile/card/#us</name>
+            <name>https://pmcb.me</name>
         </contributor>
     </contributors>
 

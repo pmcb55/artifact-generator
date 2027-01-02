@@ -10,7 +10,7 @@
   not re-generated from templates (e.g., a `package-lock.json`) will not be
   affected by this option.
 - '--reportBestPracticeCompliance', or  '--bp': for each vocabulary, add a report
-  on it's compliance to the Inrupt vocabulary Best Practice guidelines (added to
+  on it's compliance to the LIT vocabulary Best Practice guidelines (added to
   the file's comment header)
 
 ## Generation configuration
@@ -23,13 +23,13 @@ options from the project root directory:
 Local vocabulary file:
 
 ```shell
-node src/index.js generate --inputResources ./example/vocab/PetRock.ttl --noPrompt
+node src/index.js generate --inputResources ./example/vocab/PetRock.ttl
 ```
 
 Remote vocabulary file:
 
 ```shell
-node src/index.js generate --inputResources https://schema.org/version/latest/schema-snippet.ttl --noPrompt
+node src/index.js generate --inputResources https://schema.org/version/latest/schema-snippet.ttl
 ```
 
 Multiple local vocabulary files:
@@ -50,7 +50,7 @@ node index.js generate --inputResources https://schema.org/version/latest/schema
 Enhance selected terms with multilingual translations:
 
 ```shell
-node index.js generate --inputResources https://schema.org/version/latest/schema.ttl --termSelectionResource ./example/vocab/our-translations-for-schema-dot-org.ttl --noPrompt
+node index.js generate --inputResources https://schema.org/version/latest/schema.ttl --termSelectionResource ./example/vocab/our-translations-for-schema-dot-org.ttl
 ```
 
 Collecting multiple (remote in this example) vocabularies into one bundled vocab
@@ -122,7 +122,7 @@ available configuration options.
 ##
 # Name of the generated artifact.
 artifactName: generated-vocab-test
-# MANDATORY. Version of the @inrupt/artifact-generator with which this YAML file is compatible
+# MANDATORY. Version of the @pmcb55/artifact-generator with which this YAML file is compatible
 artifactGeneratorVersion: 0.2.0
 
 ##
@@ -184,7 +184,7 @@ artifactToGenerate:
     # Package name. This is a Java-specific option. More generally, each 'artifactToGenerate' object is used to define
     # environment variables that are used to instantiate the template. Without changing the core code, it is therefore
     # possible to use language-specific options in the YAML file and to use them in the templates.
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     ##
     # PACKAGING CONFIGURATION
     ##
@@ -195,7 +195,7 @@ artifactToGenerate:
         # As for the 'artifactToGenerate', the 'packaging' objects are passed to the appropriate template. Therefore, 
         # the generator code is agnostic to the variables defined here. For instance, the groupId thereafter is used
         # in the 'pom.hbs' template. 
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         packagingTemplates: 
           # MANDATORY The template(s) instantiated once to generate the target packaging code.
@@ -217,7 +217,7 @@ artifactToGenerate:
       # Gradle and Maven), and how each of these packaging tools may generate more than one file.
       - packagingTool: npm 
         # This is an NPM-specific option, used in the generated package.json
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         packagingTemplates: 
           - templateInternal: solidCommonVocabDependent/javascript/package.hbs
             fileName: package.json
@@ -247,15 +247,15 @@ vocabList:
     # generator will look in the source RDF vocabulary for the 
     # `vann:preferredNamespacePrefix` property, and if it is not defined the
     # generation will be interrupted.
-    nameAndPrefixOverride: schema-inrupt-ext
+    nameAndPrefixOverride: schema-lit-ext
     # When using only a portion of a large vocabulary, this option specifies a
     # second input vocabulary that defines the subset of terms that are to be 
     # generated from the `inputResources`. Moreover, it also enables adding
     # custom information to a vocabulary you don't have control over (e.g.,
     # adding translations for existing labels or comments, or overriding
     # existing values, or adding completely new terms, etc.). For an example,
-    # see https://github.com/inrupt/artifact-generator/blob/develop/test/resources/vocab/schema-inrupt-ext.ttl.
-    termSelectionResource: ../test/resources/vocab/schema-inrupt-ext.ttl
+    # see https://github.com/pmcb55/artifact-generator/blob/develop/test/resources/vocab/schema-lit-ext.ttl.
+    termSelectionResource: ../test/resources/vocab/schema-lit-ext.ttl
 ```
 
 [Back to the homepage](../README.md)

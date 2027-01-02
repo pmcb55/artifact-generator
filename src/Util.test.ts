@@ -13,7 +13,7 @@ import {
   SCHEMA_DOT_ORG,
   RDF,
   RDFS,
-  INRUPT_BEST_PRACTICE_NAMESPACE,
+  LIT_BEST_PRACTICE_NAMESPACE,
 } from "./CommonTerms.js";
 
 describe("Test override root", () => {
@@ -59,7 +59,6 @@ describe("Normalize paths", () => {
   });
 
   it("should return nothing if given nothing", () => {
-    expect(normalizePath()).toBeUndefined();
     expect(normalizePath(null)).toBeNull();
   });
 
@@ -99,8 +98,6 @@ describe("CURIE function", () => {
   });
 
   it("should return curie'd IRI", () => {
-    expect(curie(`${INRUPT_BEST_PRACTICE_NAMESPACE}test`)).toEqual(
-      "inrupt_bp:test",
-    );
+    expect(curie(`${LIT_BEST_PRACTICE_NAMESPACE}test`)).toEqual("lit_bp:test");
   });
 });

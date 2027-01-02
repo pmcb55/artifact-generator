@@ -31,7 +31,7 @@ const GENERATED_FILEPATH = `${OUTPUT_DIRECTORY_JAVA}/${JAVA_PACKAGE_HIERARCHY}/S
 // successful.in our tests.
 const SLEEP_TIME = 100;
 
-function sleep(ms) {
+function sleep(ms: number) {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
@@ -48,7 +48,11 @@ beforeEach(() => {
  * @param {string} before The string that is going to be replaced, and then restored
  * @param {string} after The string this is going to be used as a replacement, and then removed
  */
-async function changeAndRestoreFile(filePath, before, after) {
+async function changeAndRestoreFile(
+  filePath: string,
+  before: string,
+  after: string,
+) {
   fs.writeFileSync(
     filePath,
     fs.readFileSync(filePath).toString().replace(before, after),
@@ -172,7 +176,7 @@ describe("Vocabulary watcher", () => {
   });
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  async function runWithConfigFile(_configFile) {
+  async function runWithConfigFile(_configFile: string) {
     const config = new GeneratorConfiguration({
       vocabListFile: VOCAB_LIST_PATH,
       outputDirectory: OUTPUT_DIRECTORY,

@@ -9,9 +9,11 @@ jest.mock("child_process", () => ({
 
 import { CommandLine } from "./CommandLine.js";
 
+const mockedExecSync = jest.mocked(childProcess.execSync) as jest.Mock;
+
 const defaultInputs = {
-  artifactName: "@inrupt/generator-vocab-schema-ext",
-  authorSet: new Set(["lit@inrupt.com"]),
+  artifactName: "@pmcb55/generator-vocab-schema-ext",
+  authorSet: new Set(["https://pmcb.me"]),
   npmRegistry: "http://localhost:4873/",
 };
 
@@ -26,9 +28,7 @@ describe("Command Line unit tests", () => {
 
   describe("NPM publishing...", () => {
     it("should find the latest published artifact from registry", () => {
-      childProcess.execSync.mockImplementation(
-        jest.fn().mockReturnValue("1.1.10"),
-      );
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue("1.1.10"));
 
       const result = CommandLine.findPublishedVersionOfModule({
         ...defaultInputs,
@@ -40,7 +40,7 @@ describe("Command Line unit tests", () => {
     });
 
     it("should not add to the result if artifact has not been published to the registry", () => {
-      childProcess.execSync.mockImplementation(() => {
+      mockedExecSync.mockImplementation(() => {
         throw new Error("Mocked test error");
       });
 
@@ -54,7 +54,7 @@ describe("Command Line unit tests", () => {
     });
 
     it("should publish artifact to the registry if given explicit inputs", async () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const result = await CommandLine.askForArtifactToBeNpmPublished({
         ...defaultInputs,
@@ -75,7 +75,7 @@ describe("Command Line unit tests", () => {
 
   describe("NPM installing...", () => {
     it("should run npm install", () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const result = CommandLine.runNpmInstall(defaultInputs);
 
@@ -83,7 +83,7 @@ describe("Command Line unit tests", () => {
     });
 
     it("should run npm install with bundling", () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const result = CommandLine.runNpmInstall({
         ...defaultInputs,
@@ -94,7 +94,7 @@ describe("Command Line unit tests", () => {
     });
 
     it("should install artifact if explicitly told to", async () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const result = await CommandLine.askForArtifactToBeNpmInstalled({
         ...defaultInputs,
@@ -114,7 +114,7 @@ describe("Command Line unit tests", () => {
 
   describe("Maven installing...", () => {
     it("should install artifact with Maven if Java, but ignore non-Java artifacts", async () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const result = await CommandLine.runMavenInstall({
         ...defaultInputs,
@@ -199,7 +199,7 @@ describe("Command Line unit tests", () => {
     });
 
     it("should produce documentation directory list", async () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const firstVocab = "dummy-vocab-first.ttl";
       const secondVocab = "dummy-vocab-second.ttl";
@@ -240,7 +240,7 @@ describe("Command Line unit tests", () => {
     });
 
     it("should generate documentation (from HTTP vocab) if explicitly told to", async () => {
-      childProcess.execSync.mockImplementation(jest.fn().mockReturnValue(""));
+      mockedExecSync.mockImplementation(jest.fn().mockReturnValue(""));
 
       const result = await CommandLine.askForArtifactToBeDocumented({
         ...defaultInputs,

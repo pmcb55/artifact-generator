@@ -38,7 +38,7 @@ describe("Artifact Generator unit tests", () => {
       ).toBe(true);
       expect(
         fs.existsSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         ),
       ).toBe(true);
 
@@ -47,7 +47,7 @@ describe("Artifact Generator unit tests", () => {
         .toString();
       expect(indexOutput).toEqual(
         expect.stringContaining(
-          `module.exports.SCHEMA_INRUPT_EXT = require("./GeneratedVocab/SCHEMA_INRUPT_EXT")`,
+          `module.exports.SCHEMA_LIT_EXT = require("./GeneratedVocab/SCHEMA_LIT_EXT")`,
         ),
       );
 
@@ -56,7 +56,7 @@ describe("Artifact Generator unit tests", () => {
         .toString();
       expect(packageOutput).toEqual(
         expect.stringContaining(
-          '"name": "@inrupt/generated-vocab-common-TEST",',
+          '"name": "@pmcb55/generated-vocab-common-TEST",',
         ),
       );
       expect(packageOutput).toEqual(
@@ -86,6 +86,9 @@ describe("Artifact Generator unit tests", () => {
 
       await artifactGenerator.generate();
       verifyVocabList(outputDirectory);
+      expect(artifactGenerator.artifactData.bundleName).toEqual(
+        "generated_vocab_common_TEST",
+      );
     });
 
     it("should generate associated files from version control", async () => {
@@ -119,7 +122,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         supportBundling: false,
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
@@ -182,7 +185,7 @@ describe("Artifact Generator unit tests", () => {
         rollupCommonjsPluginVersion: "^10.11.12",
         rollupNodeResolveVersion: "^13.14.15",
 
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
       });
@@ -199,6 +202,8 @@ describe("Artifact Generator unit tests", () => {
         .readFileSync(`${outputDirectoryJavaScript}/package.json`)
         .toString();
       expect(packageOutput.indexOf('"devDependencies":')).toBeGreaterThan(-1);
+      expect(artifactGenerator.artifactData.singleVocabBundle).toBe(true);
+      expect(artifactGenerator.artifactData.bundleName).toBeDefined();
     });
 
     it("should not generate artifacts if the target directory is up-to-date", async () => {
@@ -218,7 +223,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
       });
@@ -276,7 +281,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
       });
 
       const artifactGenerator = new ArtifactGenerator(config);
@@ -287,8 +292,10 @@ describe("Artifact Generator unit tests", () => {
       expect(fs.existsSync(generatedFile)).toBe(true);
       const initialGenerationTime = fs.statSync(generatedFile).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait long enough for the system clock to advance beyond the initial
+      // generation time before touching the input, so the regenerated file
+      // genuinely has a later mtime.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify our input file.
       Resource.touchFile(testFile);
 
@@ -376,8 +383,8 @@ describe("Artifact Generator unit tests", () => {
       const initialGenerationTimeVocab =
         fs.statSync(generatedFileVocab).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify our extension file.
       Resource.touchFile(testFileExtension);
 
@@ -463,8 +470,8 @@ describe("Artifact Generator unit tests", () => {
       const initialGenerationTimeSecond =
         fs.statSync(generatedFileSecond).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify just one of our input files.
       Resource.touchFile(testInputSecond);
 
@@ -479,8 +486,8 @@ describe("Artifact Generator unit tests", () => {
         initialGenerationTimeFirst,
       );
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify the other input file.
       Resource.touchFile(testInputFirst);
 
@@ -571,8 +578,8 @@ describe("Artifact Generator unit tests", () => {
       const initialGenerationTimeSecond =
         fs.statSync(generatedFileSecond).mtimeMs;
 
-      // Ensure there's at least 1ms before making changes.
-      await new Promise((res) => setTimeout(res, 1));
+      // Wait for the system clock to reliably advance before making changes.
+      await new Promise((res) => setTimeout(res, 50));
       // Modify just our configuration file.
       Resource.touchFile(testConfigFile);
 
@@ -605,7 +612,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         force: true,
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
@@ -655,7 +662,7 @@ describe("Artifact Generator unit tests", () => {
         artifactVersion: "1.0.0",
         artifactNamePrefix: "",
         artifactNameSuffix: "",
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         clearOutputDirectory: true,
         descriptionFallback: "Needs a description...",
         namespaceIriOverride: "https://schema.org/",
@@ -691,7 +698,6 @@ describe("Artifact Generator unit tests", () => {
       // and dynamic about the commands we run.
       expect(
         fs.existsSync(
-          // `${outputDirectory}/${getArtifactDirectorySourceCode()}/JavaScript/templated-@inrupt-test/test-prefix-generated-vocab-common-TEST@10.11.12`
           `${outputDirectory}/${getArtifactDirectorySourceCode()}/JavaScript/templated---@-file`,
         ),
       ).toBe(true);

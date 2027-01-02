@@ -11,7 +11,7 @@ artifactToGenerate:
     artifactNamePrefix: ""
     artifactNameSuffix: ""
 
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     solidCommonVocabVersion: "0.1.0-SNAPSHOT"
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs
@@ -24,7 +24,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: maven
-        groupId: com.inrupt.test
+        groupId: com.lit.test
         rdf4jVersion: 2.5.3
         publish:
           - key: "local"
@@ -35,12 +35,12 @@ artifactToGenerate:
         repository:
           - type: repository
             id: nexus-releases
-            url: https://nexus.inrupt.com/repository/maven-releases/
+            url: https://nexus.lit.com/repository/maven-releases/
           - type: snapshotRepository
             id: nexus-snapshots
-            url: https://nexus.inrupt.com/repository/maven-snapshots/
+            url: https://nexus.lit.com/repository/maven-snapshots/
   #      - packagingTool: gradle
-  #        groupId: com.inrupt.test
+  #        groupId: com.lit.test
   #        packagingFileName: build.gradle
   #        packagingTemplate: gradle.hbs
 
@@ -58,7 +58,7 @@ artifactToGenerate:
 
     packaging:
       - packagingTool: npm
-        npmModuleScope: "@inrupt/"
+        npmModuleScope: "@pmcb55/"
         publish:
           - key: "local"
             command: "npm publish --registry http://localhost:4873/"

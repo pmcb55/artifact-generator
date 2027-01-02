@@ -30,14 +30,12 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [errorFilename],
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
-      await expect(artifactGenerator.generate()).rejects.toThrow(
-        "Failed to generate",
-        errorFilename,
-      );
+      const error = await artifactGenerator.generate().catch((e: Error) => e);
+      expect(error.message).toContain("Failed to generate");
+      expect(error.message).toContain(errorFilename);
     });
 
     it("should fail if ontology file invalid", async () => {
@@ -50,15 +48,13 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [errorFilename],
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
-      await expect(artifactGenerator.generate()).rejects.toThrow(
-        "Failed",
-        "line 4",
-        errorFilename,
-      );
+      const error = await artifactGenerator.generate().catch((e: Error) => e);
+      expect(error.message).toContain("Failed");
+      expect(error.message).toContain("line 4");
+      expect(error.message).toContain(errorFilename);
     });
 
     it("should fail if ontology file has term from different namespace", async () => {
@@ -72,16 +68,18 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [errorFilename],
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
-      await expect(artifactGenerator.generate()).rejects.toThrow(
-        "sampleTerm",
-        "https://inrupt.net/vocab/different-IRI#",
-        "https://inrupt.net/vocab/not-matching-preferred-namespace-IRI#",
-        errorFilename,
+      const error = await artifactGenerator.generate().catch((e: Error) => e);
+      expect(error.message).toContain("sampleTerm");
+      expect(error.message).toContain(
+        "https://w3id.org/lit/vocab/different-IRI#",
       );
+      expect(error.message).toContain(
+        "https://w3id.org/lit/vocab/not-matching-preferred-namespace-IRI#",
+      );
+      expect(error.message).toContain(errorFilename);
     });
 
     it("should create from an ontology file", async () => {
@@ -99,8 +97,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
         }),
       );
 
@@ -154,7 +151,6 @@ describe("End-to-end tests", () => {
           vocabListFile: "./test/resources/yamlConfig/vocab-rdflib.yml",
           outputDirectory,
           supportBundling: true,
-          noPrompt: true,
         }),
       );
 
@@ -171,7 +167,7 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
       expect(output).toEqual(
@@ -194,7 +190,6 @@ describe("End-to-end tests", () => {
             "./test/resources/yamlConfig/vocab-rdf-library-java-rdf4j.yml",
           outputDirectory,
           supportBundling: true,
-          noPrompt: true,
         }),
       );
 
@@ -213,12 +208,12 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJava}/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_INRUPT_EXT.java`,
+          `${outputDirectoryJava}/src/main/java/com/lit/generated/vocab/lit/test/SCHEMA_LIT_EXT.java`,
         )
         .toString();
       const expected = fs
         .readFileSync(
-          "test/resources/expectedOutput/dependency-just-rdf4j/src/main/java/com/inrupt/generated/vocab/lit/test/SCHEMA_INRUPT_EXT.java",
+          "test/resources/expectedOutput/dependency-just-rdf4j/src/main/java/com/lit/generated/vocab/lit/test/SCHEMA_LIT_EXT.java",
         )
         .toString();
       expect(output.substring(output.indexOf(" */"))).toBe(
@@ -238,7 +233,6 @@ describe("End-to-end tests", () => {
             "./test/resources/yamlConfig/vocab-rdf-library-javascript-rdf-data-factory.yml",
           outputDirectory,
           supportBundling: true,
-          noPrompt: true,
         }),
       );
 
@@ -261,7 +255,7 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
       expect(output).toEqual(expect.stringContaining('Person: _NS("Person"),'));
@@ -280,8 +274,7 @@ describe("End-to-end tests", () => {
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -307,7 +300,7 @@ describe("End-to-end tests", () => {
       expect(
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
-        expect.stringContaining('"name": "@inrupt/generated-vocab-schema"'),
+        expect.stringContaining('"name": "@pmcb55/generated-vocab-schema"'),
       );
     });
 
@@ -321,15 +314,14 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [
             "./test/resources/vocab/schema-snippet.ttl",
-            "./test/resources/vocab/schema-inrupt-ext.ttl",
+            "./test/resources/vocab/schema-lit-ext.ttl",
           ],
           outputDirectory,
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -341,7 +333,7 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -395,15 +387,14 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: [
             "https://schema.org/Person.ttl",
-            "./test/resources/vocab/schema-inrupt-ext.ttl",
+            "./test/resources/vocab/schema-lit-ext.ttl",
           ],
           outputDirectory,
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -415,7 +406,7 @@ describe("End-to-end tests", () => {
 
       const indexOutput = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -440,13 +431,12 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -456,7 +446,7 @@ describe("End-to-end tests", () => {
 
       const indexOutput = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -475,7 +465,7 @@ describe("End-to-end tests", () => {
       const rdfFetchMock = {
         dataset: () => {
           return Resource.loadTurtleFileIntoDatasetPromise(
-            "./test/resources/vocab/schema-inrupt-ext.ttl",
+            "./test/resources/vocab/schema-lit-ext.ttl",
           );
         },
         headers: {
@@ -501,8 +491,7 @@ describe("End-to-end tests", () => {
           artifactVersion: "1.0.0",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -512,7 +501,7 @@ describe("End-to-end tests", () => {
 
       const indexOutput = fs
         .readFileSync(
-          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
+          `${outputDirectoryJavaScript}/GeneratedVocab/SCHEMA_LIT_EXT.js`,
         )
         .toString();
 
@@ -539,13 +528,12 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -576,8 +564,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -591,7 +578,7 @@ describe("End-to-end tests", () => {
       );
     });
 
-    it("module names should by default start with @inrupt/generated-vocab-*", async () => {
+    it("module names should by default start with @pmcb55/generated-vocab-*", async () => {
       const outputDirectory =
         "test/Generated/UNIT_TEST/EndToEnd/module-default-name/";
       const outputDirectoryJavaScript = `${outputDirectory}${getArtifactDirectorySourceCode()}/JavaScript`;
@@ -605,8 +592,7 @@ describe("End-to-end tests", () => {
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -617,7 +603,7 @@ describe("End-to-end tests", () => {
       expect(
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
-        expect.stringContaining('"name": "@inrupt/generated-vocab-schema",'),
+        expect.stringContaining('"name": "@pmcb55/generated-vocab-schema",'),
       );
 
       deleteSync([`${outputDirectory}/*`]);
@@ -625,14 +611,13 @@ describe("End-to-end tests", () => {
       artifactGenerator = new ArtifactGenerator(
         new GeneratorConfiguration({
           _: ["generate"],
-          inputResources: ["./test/resources/vocab/schema-inrupt-ext.ttl"],
+          inputResources: ["./test/resources/vocab/schema-lit-ext.ttl"],
           outputDirectory,
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -644,7 +629,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          '"name": "@inrupt/generated-vocab-schema-inrupt-ext",',
+          '"name": "@pmcb55/generated-vocab-schema-lit-ext",',
         ),
       );
     });
@@ -659,13 +644,12 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
           license: { name: "MIT" },
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -677,7 +661,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          '"description": "Bundle of [1] vocabulary that bundles the following:\\n\\n - schema_inrupt_ext: Inrupt extension to Schema.org terms.',
+          '"description": "Bundle of [1] vocabulary that bundles the following:\\n\\n - schema_lit_ext: LIT extension to Schema.org terms.',
         ),
       );
     });
@@ -693,12 +677,11 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           inputResources: ["./test/resources/vocab/schema-snippet.ttl"],
           outputDirectory,
-          termSelectionResource: "./test/resources/vocab/schema-inrupt-ext.ttl",
+          termSelectionResource: "./test/resources/vocab/schema-lit-ext.ttl",
           artifactVersion: "1.0.5",
           artifactNamePrefix: "",
           artifactNameSuffix: "",
-          moduleNamePrefix: "@inrupt/generated-vocab-",
-          noPrompt: true,
+          moduleNamePrefix: "@pmcb55/generated-vocab-",
           descriptionFallback: "Needs a description...",
           namespaceIriOverride: "https://schema.org/",
         }),
@@ -710,7 +693,7 @@ describe("End-to-end tests", () => {
         fs.readFileSync(`${outputDirectoryJavaScript}/package.json`).toString(),
       ).toEqual(
         expect.stringContaining(
-          "schema_inrupt_ext: Inrupt extension to Schema.org terms.",
+          "schema_lit_ext: LIT extension to Schema.org terms.",
         ),
       );
     });
@@ -726,7 +709,6 @@ describe("End-to-end tests", () => {
           _: ["generate"],
           vocabListFile: "./test/resources/vocab/vocab-list.yml",
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -744,12 +726,12 @@ describe("End-to-end tests", () => {
       // generate!), so skip the first comment.
       const output = fs
         .readFileSync(
-          `${outputDirectoryJava}/src/main/java/com/inrupt/testing/SCHEMA_INRUPT_EXT.java`,
+          `${outputDirectoryJava}/src/main/java/com/lit/testing/SCHEMA_LIT_EXT.java`,
         )
         .toString();
       const expected = fs
         .readFileSync(
-          "test/resources/expectedOutput/java-rdf4j/src/main/java/com/inrupt/testing/SCHEMA_INRUPT_EXT.java",
+          "test/resources/expectedOutput/java-rdf4j/src/main/java/com/lit/testing/SCHEMA_LIT_EXT.java",
         )
         .toString();
       expect(output.substring(output.indexOf(" */"))).toBe(
@@ -771,16 +753,13 @@ describe("End-to-end tests", () => {
           // The output directory must be set, because a default value will be
           // set by yargs normally.
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
       await artifactGenerator.generate();
 
       const outputSchemaExtension = fs
-        .readFileSync(
-          `${outputDirectoryJS}/GeneratedVocab/SCHEMA_INRUPT_EXT.js`,
-        )
+        .readFileSync(`${outputDirectoryJS}/GeneratedVocab/SCHEMA_LIT_EXT.js`)
         .toString();
 
       expect(outputSchemaExtension).toEqual(
@@ -812,7 +791,6 @@ describe("End-to-end tests", () => {
           // The output directory must be set, because a default value will be
           // set by yargs normally.
           outputDirectory,
-          noPrompt: true,
         }),
       );
 
@@ -839,7 +817,6 @@ describe("End-to-end tests", () => {
           // The output directory must be set, because a default value will be
           // set by yargs normally.
           outputDirectory,
-          noPrompt: true,
         }),
       );
 

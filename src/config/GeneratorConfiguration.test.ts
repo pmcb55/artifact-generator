@@ -14,7 +14,7 @@ const EXPECTED_VOCAB_LIST_FROM_YAML = [
     descriptionFallback:
       "Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex",
     inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-    termSelectionResource: "test/resources/vocab/schema-inrupt-ext.ttl",
+    termSelectionResource: "test/resources/vocab/schema-lit-ext.ttl",
   },
   {
     descriptionFallback: "Some dummy online vocabulary",
@@ -34,7 +34,7 @@ artifactGeneratorVersion: ${packageDotJson.version}
 artifactToGenerate:
   - programmingLanguage: Java
     artifactVersion: 3.2.1-SNAPSHOT
-    javaPackageName: com.inrupt.testing
+    javaPackageName: com.lit.testing
     solidCommonVocabVersion: "0.1.0-SNAPSHOT"
     artifactDirectoryName: Java
     templateInternal: solidCommonVocabDependent/java/rdf4j/vocab.hbs
@@ -44,7 +44,7 @@ vocabList:
   - descriptionFallback: Snippet of Schema.org from Google, Microsoft, Yahoo and Yandex
     inputResources:
       - ./schema-snippet.ttl
-    termSelectionResource: schema-inrupt-ext.ttl
+    termSelectionResource: schema-lit-ext.ttl
 `;
 
 describe("Generator configuration", () => {
@@ -192,13 +192,10 @@ describe("Generator configuration", () => {
       fs.mkdirSync(configDirectory, { recursive: true });
       fs.writeFileSync(configPath, VERSION_MATCHING_YAML);
 
-      const generatorConfiguration = new GeneratorConfiguration(
-        {
-          _: ["generate"],
-          vocabListFile: configPath,
-        },
-        undefined,
-      );
+      const generatorConfiguration = new GeneratorConfiguration({
+        _: ["generate"],
+        vocabListFile: configPath,
+      });
 
       expect(
         generatorConfiguration.configuration.artifactGeneratorVersion,
@@ -280,26 +277,34 @@ describe("Generator configuration", () => {
         "missing-programming-language-template.yml",
       );
 
-      expect(
-        () =>
-          new GeneratorConfiguration({
-            _: ["generate"],
-            vocabListFile: programmingLanguage,
-          }),
-      ).toThrow("but neither was provided", programmingLanguage);
+      let caughtError: Error | undefined;
+      try {
+        new GeneratorConfiguration({
+          _: ["generate"],
+          vocabListFile: programmingLanguage,
+        });
+      } catch (e) {
+        caughtError = e as Error;
+      }
+      expect(caughtError?.message).toContain("but neither was provided");
+      expect(caughtError?.message).toContain(programmingLanguage);
     });
 
     it("should fail if missing packaging template", async () => {
       const configPath = "./test/resources/normalization/";
 
       const packaging = path.join(configPath, "missing-packaging-template.yml");
-      expect(
-        () =>
-          new GeneratorConfiguration({
-            _: ["generate"],
-            vocabListFile: packaging,
-          }),
-      ).toThrow("but neither was provided", packaging);
+      let caughtError: Error | undefined;
+      try {
+        new GeneratorConfiguration({
+          _: ["generate"],
+          vocabListFile: packaging,
+        });
+      } catch (e) {
+        caughtError = e as Error;
+      }
+      expect(caughtError?.message).toContain("but neither was provided");
+      expect(caughtError?.message).toContain(packaging);
     });
 
     it("should fail if missing versioning template", async () => {
@@ -309,13 +314,17 @@ describe("Generator configuration", () => {
         configPath,
         "missing-versioning-template.yml",
       );
-      expect(
-        () =>
-          new GeneratorConfiguration({
-            _: ["generate"],
-            vocabListFile: versioning,
-          }),
-      ).toThrow("but neither was provided", versioning);
+      let caughtError: Error | undefined;
+      try {
+        new GeneratorConfiguration({
+          _: ["generate"],
+          vocabListFile: versioning,
+        });
+      } catch (e) {
+        caughtError = e as Error;
+      }
+      expect(caughtError?.message).toContain("but neither was provided");
+      expect(caughtError?.message).toContain(versioning);
     });
   });
 
@@ -364,7 +373,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         nameAndPrefixOverride: "dummy-test",
         namespaceIriOverride: argnamespaceIriOverride,
         ignoreNonVocabTerms: true,
@@ -392,7 +401,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: [absolutePath],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
       });
       expect(generatorConfiguration.configuration.vocabList).toEqual([
         {
@@ -406,7 +415,7 @@ describe("Generator configuration", () => {
       const generatorConfiguration = new GeneratorConfiguration({
         _: ["generate"],
         inputResources: ["test/resources/vocab/schema-snippet.ttl"],
-        moduleNamePrefix: "@inrupt/generated-vocab-",
+        moduleNamePrefix: "@pmcb55/generated-vocab-",
         npmRegistry: "http://my.registry.ninja",
       });
 
@@ -458,7 +467,7 @@ describe("Generator configuration", () => {
         "test",
         "resources",
         "vocab",
-        "schema-inrupt-ext.ttl",
+        "schema-lit-ext.ttl",
       );
 
       const timeTermSelectionChanged = fs.statSync(

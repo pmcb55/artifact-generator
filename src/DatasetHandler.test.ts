@@ -918,7 +918,7 @@ describe("Dataset Handler", () => {
 
       const result = await handler.buildTemplateInput();
       expect(result.classes.length).toEqual(1);
-      expect(result.classes[0].value).toEqual(NAMESPACE_TEST_TERM.name);
+      expect(result.classes[0].name).toEqual("testTerm");
     });
 
     it("should handle sub-properties", async () => {
@@ -940,7 +940,7 @@ describe("Dataset Handler", () => {
 
       const result = await handler.buildTemplateInput();
       expect(result.properties.length).toEqual(1);
-      expect(result.properties[0].value).toEqual(NAMESPACE_TEST_TERM.name);
+      expect(result.properties[0].name).toEqual("testTerm");
     });
   });
 
@@ -1232,6 +1232,111 @@ describe("Dataset Handler", () => {
 
       const namespaceDetails = handler.lookupNamespaceDetails(NS);
       expect(namespaceDetails.namespacePrefix).toEqual(TEST_PREFIX);
+    });
+
+    it("should pick up namespace IRI from sh:namespace without requiring sh:PrefixDeclaration type triple", () => {
+      const NS = "https://some.namespace.com/";
+      const NS_IRI = rdf.namedNode(NS);
+      const PREFIX_DECLARATION_IRI = rdf.namedNode(
+        "https://some.namespace.com/vocab_prefix_declaration/",
+      );
+      const TEST_PREFIX = "test_prefix";
+
+      const vocab = datasetFrom([
+        rdf.quad(NS_IRI, RDF.type, OWL.Ontology),
+        rdf.quad(NS_IRI, SHACL.declare, PREFIX_DECLARATION_IRI),
+        rdf.quad(PREFIX_DECLARATION_IRI, SHACL.namespace, NS_IRI),
+        rdf.quad(
+          PREFIX_DECLARATION_IRI,
+          SHACL.prefix,
+          rdf.literal(TEST_PREFIX),
+        ),
+      ]);
+
+      const handler = new DatasetHandler(vocab, rdf.dataset(), {
+        inputResources: ["does not matter"],
+      });
+
+      const namespaceDetails = handler.lookupNamespaceDetails(NS);
+      expect(namespaceDetails.shaclNamespaceIri).toEqual(NS);
+      expect(namespaceDetails.namespaceIri).toEqual(NS);
+      expect(namespaceDetails.namespacePrefix).toEqual(TEST_PREFIX);
+    });
+
+    it("should find sh:prefix even when sh:namespace is absent from declaration node", () => {
+      const NS = "https://some.namespace.com/";
+      const NS_IRI = rdf.namedNode(NS);
+      const PREFIX_DECLARATION_IRI = rdf.blankNode();
+      const TEST_PREFIX = "test_prefix";
+
+      const vocab = datasetFrom([
+        rdf.quad(NS_IRI, RDF.type, OWL.Ontology),
+        rdf.quad(NS_IRI, VANN.preferredNamespaceUri, NS_IRI),
+        rdf.quad(NS_IRI, SHACL.declare, PREFIX_DECLARATION_IRI),
+        rdf.quad(
+          PREFIX_DECLARATION_IRI,
+          SHACL.prefix,
+          rdf.literal(TEST_PREFIX),
+        ),
+      ]);
+
+      const handler = new DatasetHandler(vocab, rdf.dataset(), {
+        inputResources: ["does not matter"],
+      });
+
+      const namespaceDetails = handler.lookupNamespaceDetails(NS);
+      expect(namespaceDetails.shaclNamespaceIri).toBeUndefined();
+      expect(namespaceDetails.shaclNamespacePrefix).toEqual(TEST_PREFIX);
+      expect(namespaceDetails.namespaceIri).toEqual(NS);
+    });
+
+    it("should throw when sh:prefix is absent from declaration node and no other prefix source", () => {
+      const NS = "https://some.namespace.com/";
+      const NS_IRI = rdf.namedNode(NS);
+      const PREFIX_DECLARATION_IRI = rdf.namedNode(
+        "https://some.namespace.com/vocab_prefix_declaration/",
+      );
+
+      const vocab = datasetFrom([
+        rdf.quad(NS_IRI, RDF.type, OWL.Ontology),
+        rdf.quad(NS_IRI, SHACL.declare, PREFIX_DECLARATION_IRI),
+        rdf.quad(PREFIX_DECLARATION_IRI, SHACL.namespace, NS_IRI),
+      ]);
+
+      const handler = new DatasetHandler(vocab, rdf.dataset(), {
+        inputResources: ["does not matter"],
+      });
+
+      expect(() => handler.lookupNamespaceDetails(NS)).toThrow(
+        "No prefix defined for vocabulary IRI",
+      );
+    });
+
+    it("should throw when multiple sh:declare triples are present", () => {
+      const NS = "https://some.namespace.com/";
+      const NS_IRI = rdf.namedNode(NS);
+
+      const vocab = datasetFrom([
+        rdf.quad(NS_IRI, RDF.type, OWL.Ontology),
+        rdf.quad(
+          NS_IRI,
+          SHACL.declare,
+          rdf.namedNode("https://some.namespace.com/decl_1/"),
+        ),
+        rdf.quad(
+          NS_IRI,
+          SHACL.declare,
+          rdf.namedNode("https://some.namespace.com/decl_2/"),
+        ),
+      ]);
+
+      const handler = new DatasetHandler(vocab, rdf.dataset(), {
+        inputResources: ["does not matter"],
+      });
+
+      expect(() => handler.lookupNamespaceDetails(NS)).toThrow(
+        "Found [2] [http://www.w3.org/ns/shacl#declare] triples",
+      );
     });
   });
 

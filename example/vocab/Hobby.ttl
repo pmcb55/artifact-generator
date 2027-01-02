@@ -4,19 +4,19 @@ prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix vann: <http://purl.org/vocab/vann/>
 prefix dcterms: <http://purl.org/dc/terms/>
 
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
-prefix hobby: <https://inrupt.com/ns/vocab/hobby/>
+prefix hobby: <https://w3id.org/lit/vocab/demo/hobby/>
 
-hobby: a owl:Ontology, inrupt_gen:Ontology ;
+hobby: a owl:Ontology, lit_gen:Ontology ;
     owl:versionInfo "0.0.1" ;
-    owl:versionIRI <https://inrupt.com/ns/vocab/hobby/0.0.1> ;
+    owl:versionIRI <https://w3id.org/lit/vocab/demo/hobby/0.0.1> ;
     dcterms:creator "Pat McBennett" ;
     dcterms:date "2022/01/01" ;
     dcterms:title "Hobby vocabulary"@en ;
     dcterms:description "Vocabulary for Hobbies."@en ;
     vann:preferredNamespacePrefix "hobby" ;
-    vann:preferredNamespaceUri "https://inrupt.com/ns/vocab/hobby/" ;
+    vann:preferredNamespaceUri "https://w3id.org/lit/vocab/demo/hobby/" ;
     dcterms:license "http://www.opendatacommons.org/license/pddl/" .
 
 

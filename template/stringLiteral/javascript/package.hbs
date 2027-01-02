@@ -4,6 +4,7 @@
   "description": "{{{description}}}",
   "sideEffects": false,
 {{#if supportBundling}}
+  "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.es.js",
   "scripts": {
@@ -15,7 +16,7 @@
 {{/if}}
   "author": {
     "name": "{{generatorName}}",
-    "url": "https://github.com/inrupt/artifact-generator"
+    "url": "https://github.com/pmcb55/artifact-generator"
   }{{#if contributors}},
   "contributors": [
     {{#each contributors}}
